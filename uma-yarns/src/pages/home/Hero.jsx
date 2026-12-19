@@ -427,6 +427,18 @@ export default function Hero({ onOpenProducts }) {
             />
           </span>
           <span className="hero-counter-division">{currentSlide.division}</span>
+          <div className="hero-dots" aria-label="Slide pagination">
+            {HERO_SLIDES.map((slide, idx) => (
+              <button
+                key={slide.id}
+                type="button"
+                className={`hero-dot ${idx === activeSlide ? "is-active" : ""}`}
+                onClick={() => setActiveSlide(idx)}
+                aria-label={`Go to ${slide.division} slide`}
+                aria-current={idx === activeSlide ? "true" : undefined}
+              />
+            ))}
+          </div>
         </div>
 
         <div className="hero-slide-controls" aria-label="Slide navigation">
@@ -535,12 +547,12 @@ export default function Hero({ onOpenProducts }) {
                 <form className="drawer-form" onSubmit={handleEnquirySubmit}>
                   <div className="drawer-row-2">
                     <div className="drawer-field">
-                      <label htmlFor="uyf-name">Your Name</label>
+                      <label htmlFor="uyf-name">Full Name *</label>
                       <input
                         id="uyf-name"
                         type="text"
                         required
-                        placeholder="Full name"
+                        placeholder="Your name"
                         value={formState.contactName}
                         onChange={(e) =>
                           setFormState({
@@ -556,8 +568,7 @@ export default function Hero({ onOpenProducts }) {
                       <input
                         id="uyf-company"
                         type="text"
-                        required
-                        placeholder="e.g. Atelier Sourcing GmbH"
+                        placeholder="Optional"
                         value={formState.company}
                         onChange={(e) =>
                           setFormState({
@@ -571,12 +582,12 @@ export default function Hero({ onOpenProducts }) {
 
                   <div className="drawer-row-2">
                     <div className="drawer-field">
-                      <label htmlFor="uyf-email">Business Email</label>
+                      <label htmlFor="uyf-email">Business Email *</label>
                       <input
                         id="uyf-email"
                         type="email"
                         required
-                        placeholder="procurement@company.com"
+                        placeholder="name@company.com"
                         value={formState.email}
                         onChange={(e) =>
                           setFormState({ ...formState, email: e.target.value })
@@ -585,11 +596,12 @@ export default function Hero({ onOpenProducts }) {
                     </div>
 
                     <div className="drawer-field">
-                      <label htmlFor="uyf-phone">Phone / WhatsApp</label>
+                      <label htmlFor="uyf-phone">Phone / WhatsApp *</label>
                       <input
                         id="uyf-phone"
                         type="tel"
-                        placeholder="+91 / International"
+                        required
+                        placeholder="+91 98765 43210"
                         value={formState.phone}
                         onChange={(e) =>
                           setFormState({ ...formState, phone: e.target.value })
@@ -599,9 +611,10 @@ export default function Hero({ onOpenProducts }) {
                   </div>
 
                   <div className="drawer-field">
-                    <label htmlFor="uyf-category">Product Division</label>
+                    <label htmlFor="uyf-category">Product Division *</label>
                     <select
                       id="uyf-category"
+                      required
                       value={formState.category}
                       onChange={(e) =>
                         setFormState({ ...formState, category: e.target.value })
@@ -634,8 +647,7 @@ export default function Hero({ onOpenProducts }) {
                       <input
                         id="uyf-volume"
                         type="text"
-                        required
-                        placeholder="e.g. 5,000 kg / 10,000 m"
+                        placeholder="Optional (e.g. 5,000 kg)"
                         value={formState.volume}
                         onChange={(e) =>
                           setFormState({ ...formState, volume: e.target.value })
@@ -650,8 +662,7 @@ export default function Hero({ onOpenProducts }) {
                       <input
                         id="uyf-dest"
                         type="text"
-                        required
-                        placeholder="e.g. Rotterdam, EU / USA"
+                        placeholder="Optional (e.g. Mumbai / EU)"
                         value={formState.destination}
                         onChange={(e) =>
                           setFormState({
@@ -670,8 +681,7 @@ export default function Hero({ onOpenProducts }) {
                     <textarea
                       id="uyf-requirements"
                       rows={4}
-                      required
-                      placeholder="Share yarn count (e.g. Ne 40/1), composition, GSM, fabric width, certifications (GOTS / GRS / BCI / OCS), and target delivery schedule."
+                      placeholder="Optional (count, GSM, width, certifications)"
                       value={formState.requirements}
                       onChange={(e) =>
                         setFormState({

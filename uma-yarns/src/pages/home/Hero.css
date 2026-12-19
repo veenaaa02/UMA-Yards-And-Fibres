@@ -353,6 +353,10 @@
   backdrop-filter: blur(6px);
 }
 
+.hero-dots {
+  display: none;
+}
+
 .hero-slide-controls {
   display: inline-flex;
   align-items: center;
@@ -685,23 +689,29 @@
     max-height: 36px;
   }
 
-  /* Full-bleed background photography with light left-edge scrim so image stays vivid */
+  /* Bright full-bleed background photo + subtle left text shadow scrim */
   .hero-stage {
     position: absolute;
     inset: 0;
   }
   .hero-slide-img {
-    object-position: 68% center;
+    object-position: 62% center;
+    filter: brightness(1.05) contrast(1.03);
   }
   .hero-warm-scrim {
     display: block;
     background:
       linear-gradient(
         95deg,
-        rgba(243, 242, 236, 0.78) 0%,
-        rgba(243, 242, 236, 0.56) 48%,
-        rgba(243, 242, 236, 0.14) 78%,
-        rgba(243, 242, 236, 0) 100%
+        rgba(20, 26, 20, 0.36) 0%,
+        rgba(20, 26, 20, 0.18) 54%,
+        rgba(20, 26, 20, 0.03) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(20, 26, 20, 0.04) 0%,
+        rgba(20, 26, 20, 0.1) 55%,
+        rgba(20, 26, 20, 0.28) 100%
       );
   }
 
@@ -711,28 +721,33 @@
     padding: 1.5rem 1.25rem;
   }
   .hero-eyebrow {
-    margin-bottom: 0.85rem;
+    margin-bottom: 0.75rem;
     font-size: 0.64rem;
     letter-spacing: 0.16em;
-    color: var(--ink-espresso);
-    text-shadow: 0 1px 12px rgba(243, 242, 236, 0.95);
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.48);
   }
   .hero-headline {
     font-size: clamp(2.35rem, 10.6vw, 3.1rem);
     line-height: 1.03;
-    text-shadow:
-      0 1px 16px rgba(243, 242, 236, 0.92),
-      0 0 3px rgba(243, 242, 236, 0.85);
+    color: #ffffff;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+  }
+  .hero-headline em {
+    color: #ffffff;
   }
   .hero-subcopy {
-    margin-top: 0.95rem;
-    font-size: 0.94rem;
-    font-weight: 500;
-    line-height: 1.52;
-    color: var(--ink-espresso);
-    text-shadow:
-      0 1px 14px rgba(243, 242, 236, 0.95),
-      0 0 2px rgba(243, 242, 236, 0.85);
+    margin-top: 0.9rem;
+    font-size: 0.92rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.96);
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.48);
+  }
+  .hero-subcopy-geo {
+    margin-top: 0.4rem;
+    font-size: 0.84em;
+    color: rgba(255, 255, 255, 0.9);
   }
   .hero-actions {
     margin-top: 1.35rem;
@@ -740,33 +755,62 @@
   .hero-btn-primary {
     padding: 0.82rem 1.45rem;
     font-size: 0.85rem;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25);
   }
 
+  /* Bottom Bar: White line + Chalk Division Badge + Dots | Circular Arrows */
   .hero-bottom-bar {
-    padding: 0 5.15rem 1.25rem 1.25rem;
-  }
-  .hero-counter-wrap {
-    gap: 0.6rem;
-  }
-  .hero-counter-text {
-    font-size: 0.74rem;
-    background: rgba(243, 242, 236, 0.82);
-    padding: 0.22rem 0.45rem;
-  }
-  .hero-counter-track {
-    width: 42px;
-  }
-  .hero-counter-division {
-    font-size: 0.62rem;
-    background: rgba(243, 242, 236, 0.82);
-    padding: 0.22rem 0.45rem;
-  }
-  .hero-slide-controls {
+    padding: 0 4.65rem 1.25rem 1.15rem;
     gap: 0.5rem;
   }
+  .hero-counter-wrap {
+    gap: 0.55rem;
+  }
+  .hero-counter-track {
+    width: 36px;
+    height: 2.5px;
+    background: rgba(255, 255, 255, 0.34);
+  }
+  .hero-counter-fill {
+    background: #ffffff;
+  }
+  .hero-counter-division {
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    background: rgba(243, 242, 236, 0.9);
+    color: var(--primary);
+    padding: 0.2rem 0.45rem;
+    border-radius: 4px;
+    opacity: 1;
+  }
+  .hero-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    margin-left: 0.15rem;
+  }
+  .hero-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.45);
+    transition: background-color 0.25s ease, transform 0.25s ease;
+  }
+  .hero-dot.is-active {
+    background: #ffffff;
+    transform: scale(1.18);
+  }
+  .hero-slide-controls {
+    gap: 0.45rem;
+  }
   .hero-slide-arrow {
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
+    border-color: rgba(255, 255, 255, 0.65);
+    background: rgba(20, 26, 20, 0.28);
+    color: #ffffff;
   }
   .drawer-row-2 {
     grid-template-columns: 1fr;
