@@ -15,8 +15,10 @@ function buildOrganizationNode() {
   return {
     '@context': 'https://schema.org',
     '@type': ['Organization', 'LocalBusiness'],
+    '@id': `${SITE_URL}/#organization`,
     name: 'Uma Yarns and Fibres',
     alternateName: 'UMA Yarns & Fibres',
+    foundingDate: '1979',
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/uma-logo.webp`,
     image: `${SITE_URL}/hero-og.jpg`,
@@ -31,8 +33,28 @@ function buildOrganizationNode() {
       postalCode: '641017',
       addressCountry: 'IN',
     },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: 11.082659953470731,
+      longitude: 76.93680177498204,
+    },
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        opens: '09:00',
+        closes: '18:30',
+      },
+    ],
+    knowsAbout: [
+      'Bulk Ring-Spun Cotton Yarn',
+      'Recycled Cotton and Viscose Fibre',
+      'Greige Loomstate Fabric',
+      'Bamboo and Linen Blended Textiles',
+      'OEM Garment Manufacturing',
+    ],
     hasMap: 'https://maps.app.goo.gl/tybVJ3AzRNeucAmh8',
-    areaServed: ['Coimbatore', 'Tamil Nadu', 'India', 'Worldwide'],
+    areaServed: [{ '@type': 'Country', name: 'India' }, 'All States in India', 'Worldwide'],
   };
 }
 
@@ -103,6 +125,7 @@ export function getRouteSeo({ view = 'home', categoryId = 'fiber', productId = n
           },
           manufacturer: {
             '@type': 'Organization',
+            '@id': `${SITE_URL}/#organization`,
             name: 'Uma Yarns and Fibres',
             url: `${SITE_URL}/`,
           },

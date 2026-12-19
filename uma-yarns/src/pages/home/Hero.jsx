@@ -55,6 +55,7 @@ export default function Hero({ onOpenProducts }) {
   const [activeSlide, setActiveSlide] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
+  const touchStartRef = useRef(null);
   const sentTimerRef = useRef(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
@@ -221,11 +222,35 @@ export default function Hero({ onOpenProducts }) {
     setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
   };
 
+  const handleTouchStart = (e) => {
+    const t = e.touches?.[0];
+    if (!t) return;
+    touchStartRef.current = { x: t.clientX, y: t.clientY };
+  };
+
+  const handleTouchEnd = (e) => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    const t = e.changedTouches?.[0];
+    if (!start || !t) return;
+    const dx = t.clientX - start.x;
+    const dy = t.clientY - start.y;
+    if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      if (dx < 0) goNext();
+      else goPrev();
+    }
+  };
+
   const currentSlide = HERO_SLIDES[activeSlide];
   const progressPct = ((activeSlide + 1) / HERO_SLIDES.length) * 100;
 
   return (
-    <section className="hero-shell" aria-label="Uma Yarns and Fibres Hero">
+    <section
+      className="hero-shell"
+      aria-label="Uma Yarns and Fibres Hero"
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+    >
       {/* Full-Bleed 4-Slide Photography Stage */}
       <div className="hero-stage" aria-hidden="true">
         {HERO_SLIDES.map((slide, idx) => (
@@ -388,9 +413,7 @@ export default function Hero({ onOpenProducts }) {
       {/* Bottom Slideshow Bar: 01 / 04 Counter + Progress Track | Prev/Next Controls */}
       <div className="hero-bottom-bar">
         <div className="hero-counter-wrap" aria-live="polite">
-          <span className="hero-counter-text">
-            {currentSlide.num} / 0{HERO_SLIDES.length}
-          </span>
+          
           <span className="hero-counter-track" aria-hidden="true">
             <span
               className="hero-counter-fill"

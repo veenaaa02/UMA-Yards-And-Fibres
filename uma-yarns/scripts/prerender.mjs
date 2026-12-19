@@ -20,18 +20,27 @@ function buildHomeHtml() {
     (cat) =>
       `<li><a href="/products/${escapeHtml(cat.id)}">${escapeHtml(cat.name)} — ${escapeHtml(
         cat.divisionTitle
-      )}</a></li>`
+      )}</a>: ${escapeHtml(cat.description)}</li>`
   ).join('');
 
   return `
     <main>
       <section>
-        <h1>Living Fibres, Woven at Mill Scale — Bulk Yarn, Fibre, Greige Fabric &amp; Garments in Coimbatore, Tamil Nadu</h1>
-        <p>Precision ring-spun yarns, recycled fibres, greige loomstate fabrics, and custom bamboo &amp; linen blends engineered in Coimbatore for global garment houses and weaving mills.</p>
+        <h1>Crafted from nature. Made for tomorrow. — Bulk Yarn, Fibre, Greige Fabric &amp; Garment Manufacturer in Coimbatore, Tamil Nadu</h1>
+        <p>UMA Yarns &amp; Fibres (Est. 1979) supplies mill-direct recycled fibres, ring-spun and compact yarns (Ne 1/6 – Ne 1/120), loomstate greige and knitted fabrics (50,000+ m/month), and OEM garments across all states in India and 80% global exports.</p>
         <nav aria-label="Product Divisions"><ul>${divisionLinks}</ul></nav>
       </section>
+      <section aria-label="Mill Specifications and Trade Facts">
+        <h2>Mill Specifications &amp; B2B Trade Facts</h2>
+        <dl>
+          <dt>Yarn Count Range</dt><dd>2s Ne to 100s Ne (Ne 1/6 – Ne 1/120), single &amp; multi-ply, auto-coned &amp; Uster lab tested</dd>
+          <dt>Monthly Woven Capacity</dt><dd>50,000+ metres across greige cotton, yarn-dyed, bamboo, and linen blends</dd>
+          <dt>Certifications</dt><dd>GOTS, GRS, BCI, OCS, OEKO-TEX Standard 100 (lot-level Transaction Certificates)</dd>
+          <dt>Domestic &amp; Export Logistics</dt><dd>Pan-India supply across all Indian states; FCL &amp; LCL global exports via Tuticorin and Chennai Ports</dd>
+        </dl>
+      </section>
       <footer>
-        <p>Uma Yarns and Fibres · 3/233a, Barathi Nagar, K. Vadamadurai, Coimbatore, Tamil Nadu 641017, India · +91 96007 18522</p>
+        <p>Uma Yarns and Fibres · 3/233a, Barathi Nagar, K. Vadamadurai, Coimbatore, Tamil Nadu 641017, India · +91 96007 18522 · Gautham@umayarnsandfibres.com · Umayarnsandfibres@gmail.com</p>
       </footer>
     </main>
   `.trim();
