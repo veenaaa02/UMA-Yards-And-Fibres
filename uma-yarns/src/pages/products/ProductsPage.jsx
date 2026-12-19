@@ -3,6 +3,17 @@ import { PRODUCT_CATEGORIES } from './productsData';
 import UmaRotatingLogo from '../../components/logo/UmaRotatingLogo';
 import './ProductsPage.css';
 
+function shouldInterceptNavClick(e) {
+  return (
+    !e.defaultPrevented &&
+    e.button === 0 &&
+    !e.metaKey &&
+    !e.ctrlKey &&
+    !e.shiftKey &&
+    !e.altKey
+  );
+}
+
 export default function ProductsPage({
   initialCategoryId = 'fiber',
   initialProductId = null,
@@ -31,22 +42,33 @@ export default function ProductsPage({
 
   if (prevInitialCat !== initialCategoryId) {
     setPrevInitialCat(initialCategoryId);
-    const matched = PRODUCT_CATEGORIES.find((c) => c.id === initialCategoryId);
-    if (matched) {
-      setActiveCategoryId(matched.id);
+    if (initialCategoryId === 'all') {
+      setActiveCategoryId('all');
       setActiveSubFilter('all');
+    } else {
+      const matched = PRODUCT_CATEGORIES.find((c) => c.id === initialCategoryId);
+      if (matched) {
+        setActiveCategoryId(matched.id);
+        setActiveSubFilter('all');
+      }
     }
   }
 
-  const activeCategory =
-    PRODUCT_CATEGORIES.find((c) => c.id === activeCategoryId) ||
-    PRODUCT_CATEGORIES[0];
+  const isHub = activeCategoryId === 'all';
+  const activeCategory = isHub
+    ? null
+    : PRODUCT_CATEGORIES.find((c) => c.id === activeCategoryId) ||
+      PRODUCT_CATEGORIES[0];
 
   useLayoutEffect(() => {
-    const activeIdx = PRODUCT_CATEGORIES.findIndex(
-      (c) => c.id === activeCategory.id
-    );
+    const activeIdx = isHub
+      ? -1
+      : PRODUCT_CATEGORIES.findIndex((c) => c.id === activeCategory.id);
     const updateGlider = () => {
+      if (activeIdx < 0) {
+        setGliderStyle(null);
+        return;
+      }
       const btn = pillRefs.current[activeIdx];
       if (!btn) return;
       setGliderStyle({
@@ -59,11 +81,11 @@ export default function ProductsPage({
     updateGlider();
     window.addEventListener('resize', updateGlider);
     return () => window.removeEventListener('resize', updateGlider);
-  }, [activeCategory.id]);
+  }, [isHub, activeCategory?.id]);
 
   if (prevInitialProd !== initialProductId) {
     setPrevInitialProd(initialProductId);
-    if (!initialProductId) {
+    if (!initialProductId || isHub) {
       setSelectedDetail(null);
     } else {
       const found = activeCategory.products.find((p) => p.id === initialProductId);
@@ -90,24 +112,31 @@ export default function ProductsPage({
     };
   }, [selectedDetail]);
 
-  const subFilters = activeCategory.subFilters || [];
-  const visibleProducts =
-    activeSubFilter === 'all' || !subFilters.length
-      ? activeCategory.products
-      : activeCategory.products.filter((p) => p.subFilter === activeSubFilter);
+  const allProductsWithCat = PRODUCT_CATEGORIES.flatMap((cat) =>
+    cat.products.map((prod) => ({ prod, cat }))
+  );
 
-  const handleSelectCategory = (cat) => {
-    if (cat.id !== activeCategoryId) {
+  const subFilters = activeCategory?.subFilters || [];
+  const visibleProductsWithCat = isHub
+    ? allProductsWithCat
+    : (activeSubFilter === 'all' || !subFilters.length
+        ? activeCategory.products
+        : activeCategory.products.filter((p) => p.subFilter === activeSubFilter)
+      ).map((prod) => ({ prod, cat: activeCategory }));
+
+  const handleSelectCategory = (catOrId) => {
+    const nextId = typeof catOrId === 'string' ? catOrId : catOrId.id;
+    if (nextId !== activeCategoryId) {
       setGliderMoving(true);
       setTimeout(() => setGliderMoving(false), 360);
     }
-    setActiveCategoryId(cat.id);
+    setActiveCategoryId(nextId);
     setActiveSubFilter('all');
     setSelectedDetail(null);
     if (onSelectRoute) {
-      onSelectRoute(cat.id, null);
+      onSelectRoute(nextId, null);
     } else if (typeof window !== 'undefined') {
-      window.history.pushState(null, '', `/products/${cat.id}`);
+      window.history.pushState(null, '', nextId === 'all' ? '/products' : `/products/${nextId}`);
     }
   };
 
@@ -230,21 +259,17 @@ export default function ProductsPage({
     if (onNavigateHome) onNavigateHome(sectionId);
   };
 
-  const handleOpenSpecs = (prod) => {
-    setSelectedDetail({ category: activeCategory, product: prod });
-    if (onSelectRoute) {
-      onSelectRoute(activeCategory.id, prod.id);
-    } else if (typeof window !== 'undefined') {
-      window.history.pushState(null, '', `/products/${activeCategory.id}/${prod.id}`);
-    }
-  };
-
   const handleCloseSpecs = () => {
     setSelectedDetail(null);
+    const targetCat = activeCategory?.id || 'all';
     if (onSelectRoute) {
-      onSelectRoute(activeCategory.id, null);
+      onSelectRoute(targetCat, null);
     } else if (typeof window !== 'undefined') {
-      window.history.pushState(null, '', `/products/${activeCategory.id}`);
+      window.history.pushState(
+        null,
+        '',
+        targetCat === 'all' ? '/products' : `/products/${targetCat}`
+      );
     }
   };
 
@@ -293,61 +318,97 @@ export default function ProductsPage({
 
             {menuOpen && (
               <nav className="prod-menu-dropdown" aria-label="Primary Navigation">
-                <button
-                  type="button"
+                <a
+                  href="/"
                   className="prod-menu-item"
-                  onClick={() => handleGoToHomeSection('top')}
+                  onClick={(e) => {
+                    if (shouldInterceptNavClick(e)) {
+                      e.preventDefault();
+                      handleGoToHomeSection('top');
+                    }
+                  }}
                 >
                   Home
-                </button>
-                <button
-                  type="button"
+                </a>
+                <a
+                  href="/#heritage"
                   className="prod-menu-item"
-                  onClick={() => handleGoToHomeSection('heritage')}
+                  onClick={(e) => {
+                    if (shouldInterceptNavClick(e)) {
+                      e.preventDefault();
+                      handleGoToHomeSection('heritage');
+                    }
+                  }}
                 >
                   Heritage
-                </button>
-                <button
-                  type="button"
+                </a>
+                <a
+                  href="/products"
                   className="prod-menu-item is-active"
                   aria-current="page"
-                  onClick={() => setMenuOpen(false)}
+                  onClick={(e) => {
+                    if (shouldInterceptNavClick(e)) {
+                      e.preventDefault();
+                      setMenuOpen(false);
+                      handleSelectCategory('all');
+                    }
+                  }}
                 >
                   Products
-                </button>
-                <button
-                  type="button"
+                </a>
+                <a
+                  href="/#process"
                   className="prod-menu-item"
-                  onClick={() => handleGoToHomeSection('process')}
+                  onClick={(e) => {
+                    if (shouldInterceptNavClick(e)) {
+                      e.preventDefault();
+                      handleGoToHomeSection('process');
+                    }
+                  }}
                 >
                   Spinning Process
-                </button>
-                <button
-                  type="button"
+                </a>
+                <a
+                  href="/#exports"
                   className="prod-menu-item"
-                  onClick={() => handleGoToHomeSection('exports')}
+                  onClick={(e) => {
+                    if (shouldInterceptNavClick(e)) {
+                      e.preventDefault();
+                      handleGoToHomeSection('exports');
+                    }
+                  }}
                 >
                   Global Exports
-                </button>
-                <button
-                  type="button"
+                </a>
+                <a
+                  href="/#contact"
                   className="prod-menu-item"
-                  onClick={() => handleGoToHomeSection('contact')}
+                  onClick={(e) => {
+                    if (shouldInterceptNavClick(e)) {
+                      e.preventDefault();
+                      handleGoToHomeSection('contact');
+                    }
+                  }}
                 >
                   Contact
-                </button>
+                </a>
               </nav>
             )}
           </div>
 
-          <button
-            type="button"
+          <a
+            href="/"
             className="prod-nav-brand"
             aria-label="UMA Yarns & Fibres home"
-            onClick={() => handleGoToHomeSection('top')}
+            onClick={(e) => {
+              if (shouldInterceptNavClick(e)) {
+                e.preventDefault();
+                handleGoToHomeSection('top');
+              }
+            }}
           >
             <UmaRotatingLogo />
-          </button>
+          </a>
 
           <button
             type="button"
@@ -357,8 +418,10 @@ export default function ProductsPage({
               onEnquireProduct({
                 title: detailProduct
                   ? `${detailProduct.name} (${detailCategory.name})`
-                  : `${activeCategory.name} Division`,
-                spec: detailProduct?.subtitle || activeCategory.tagline,
+                  : isHub
+                    ? 'All Textile Divisions'
+                    : `${activeCategory.name} Division`,
+                spec: detailProduct?.subtitle || activeCategory?.tagline || 'Bulk Textile Manufacturing',
               })
             }
           >
@@ -370,22 +433,44 @@ export default function ProductsPage({
       <main ref={shellRef} className="products-shell">
         {/* Breadcrumb */}
         <nav className="prod-breadcrumb" aria-label="Breadcrumb">
-          <button
-            type="button"
+          <a
+            href="/"
             className="prod-crumb-link"
-            onClick={() => handleGoToHomeSection('top')}
+            onClick={(e) => {
+              if (shouldInterceptNavClick(e)) {
+                e.preventDefault();
+                handleGoToHomeSection('top');
+              }
+            }}
           >
             Home
-          </button>
+          </a>
           <span aria-hidden="true">/</span>
-          <span>Products</span>
-          <span aria-hidden="true">/</span>
-          <span className="prod-crumb-current">
-            Division {activeCategory.number} · {activeCategory.name}
-          </span>
+          {isHub ? (
+            <span className="prod-crumb-current">All Products</span>
+          ) : (
+            <>
+              <a
+                href="/products"
+                className="prod-crumb-link"
+                onClick={(e) => {
+                  if (shouldInterceptNavClick(e)) {
+                    e.preventDefault();
+                    handleSelectCategory('all');
+                  }
+                }}
+              >
+                Products
+              </a>
+              <span aria-hidden="true">/</span>
+              <span className="prod-crumb-current">
+                Division {activeCategory.number} · {activeCategory.name}
+              </span>
+            </>
+          )}
         </nav>
 
-        {/* Capsule Division Switcher (01 · FIBER ... 04 · GARMENTS) */}
+        {/* Capsule Division Switcher (All | 01 · FIBER ... 04 · GARMENTS) */}
         <div
           className="prod-division-rail"
           role="tablist"
@@ -402,85 +487,119 @@ export default function ProductsPage({
               }}
             />
           )}
+          
           {PRODUCT_CATEGORIES.map((cat, idx) => {
-            const isSelected = cat.id === activeCategory.id;
+            const isSelected = !isHub && cat.id === activeCategory.id;
             return (
-              <button
+              <a
                 key={cat.id}
+                href={`/products/${cat.id}`}
                 ref={(el) => {
                   pillRefs.current[idx] = el;
                 }}
-                type="button"
                 role="tab"
                 aria-selected={isSelected}
                 className={`prod-division-pill${isSelected ? ' is-active' : ''}`}
-                onClick={() => handleSelectCategory(cat)}
+                onClick={(e) => {
+                  if (shouldInterceptNavClick(e)) {
+                    e.preventDefault();
+                    handleSelectCategory(cat);
+                  }
+                }}
               >
                 {cat.number} · {cat.name}
-              </button>
+              </a>
             );
           })}
         </div>
 
-        {/* Active Division Header */}
+        {/* Active Division / Hub Header */}
         <header className="prod-division-head">
           <h1 className="prod-division-title">
-            {activeCategory.divisionTitle || activeCategory.title}
+            {isHub
+              ? 'All Textile Divisions & Bulk Catalog'
+              : activeCategory.divisionTitle || activeCategory.title}
           </h1>
-          <p className="prod-division-subtitle">{activeCategory.description}</p>
+          <p className="prod-division-subtitle">
+            {isHub
+              ? 'Browse all four manufacturing divisions—raw & recycled fibres, ring-spun yarns, loomstate & knitted fabrics, and OEM garments—supplied mill-direct from Coimbatore across India & worldwide.'
+              : activeCategory.description}
+          </p>
         </header>
 
         {/* 2-Column Horizontal Product Cards Grid */}
         <section
           className="prod-cards-grid"
-          aria-label={`${activeCategory.name} Products`}
+          aria-label={isHub ? 'All Products' : `${activeCategory.name} Products`}
         >
-          {visibleProducts.map((prod) => (
-            <article key={prod.id} className="prod-card">
-              <div className="prod-card-media">
-                <img
-                  src={prod.image}
-                  alt={`Bulk ${prod.name}${prod.subtitle ? ` — ${prod.subtitle}` : ''} | Uma Yarns & Fibres Coimbatore`}
-                  width="400"
-                  height="400"
-                  className="prod-card-img"
-                  loading="lazy"
-                />
-              </div>
+          {visibleProductsWithCat.map(({ prod, cat }) => {
+            const prodHref = `/products/${cat.id}/${prod.id}`;
+            const handleCardNav = (e) => {
+              if (shouldInterceptNavClick(e)) {
+                e.preventDefault();
+                setSelectedDetail({ category: cat, product: prod });
+                if (onSelectRoute) {
+                  onSelectRoute(cat.id, prod.id);
+                } else if (typeof window !== 'undefined') {
+                  window.history.pushState(null, '', prodHref);
+                }
+              }
+            };
 
-              <div className="prod-card-body">
-                <h2 className="prod-card-title">{prod.name}</h2>
+            return (
+              <article key={`${cat.id}-${prod.id}`} className="prod-card">
+                <a href={prodHref} className="prod-card-media" onClick={handleCardNav}>
+                  <img
+                    src={prod.image}
+                    alt={
+                      prod.imageAlt ||
+                      `Bulk ${prod.name}${prod.subtitle ? ` — ${prod.subtitle}` : ''} | Uma Yarns & Fibres Coimbatore`
+                    }
+                    width="400"
+                    height="400"
+                    className="prod-card-img"
+                    loading="lazy"
+                  />
+                </a>
 
-                <div className="prod-card-pills">
-                  {(prod.pills || prod.certifications || [])
-                    .slice(0, 3)
-                    .map((tag) => (
-                      <span key={tag} className="prod-card-pill">
-                        {tag}
-                      </span>
-                    ))}
+                <div className="prod-card-body">
+                  <h2 className="prod-card-title">
+                    <a href={prodHref} onClick={handleCardNav}>
+                      {prod.name}
+                    </a>
+                  </h2>
+
+                  <div className="prod-card-pills">
+                    {(prod.pills || prod.certifications || [])
+                      .slice(0, 3)
+                      .map((tag) => (
+                        <span key={tag} className="prod-card-pill">
+                          {tag}
+                        </span>
+                      ))}
+                  </div>
+
+                  <p className="prod-card-spec">
+                    {prod.specLine || prod.subtitle}
+                  </p>
+
+                  <a
+                    href={prodHref}
+                    className="prod-card-btn"
+                    onClick={handleCardNav}
+                  >
+                    <span>View Technical Specs</span>
+                    <span className="prod-card-btn-arrow" aria-hidden="true">
+                      →
+                    </span>
+                  </a>
                 </div>
-
-                <p className="prod-card-spec">
-                  {prod.specLine || prod.subtitle}
-                </p>
-
-                <button
-                  type="button"
-                  className="prod-card-btn"
-                  onClick={() => handleOpenSpecs(prod)}
-                >
-                  <span>View Technical Specs</span>
-                  <span className="prod-card-btn-arrow" aria-hidden="true">
-                    →
-                  </span>
-                </button>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </section>
 
-        {activeCategory.seoOverview && (
+        {activeCategory?.seoOverview && (
           <p className="prod-division-seo">{activeCategory.seoOverview}</p>
         )}
       </main>
@@ -525,7 +644,10 @@ export default function ProductsPage({
                 <div className="prod-dropbox-frame">
                   <img
                     src={detailProduct.image}
-                    alt={`Bulk ${detailProduct.name}${detailProduct.subtitle ? ` — ${detailProduct.subtitle}` : ''} | Uma Yarns & Fibres Coimbatore`}
+                    alt={
+                      detailProduct.imageAlt ||
+                      `Bulk ${detailProduct.name}${detailProduct.subtitle ? ` — ${detailProduct.subtitle}` : ''} | Uma Yarns & Fibres Coimbatore`
+                    }
                     className="prod-dropbox-img"
                   />
 

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import UmaRotatingLogo from "../../components/logo/UmaRotatingLogo";
 import "./Hero.css";
@@ -51,9 +51,16 @@ const SHEET_WEBHOOK_URL =
   import.meta.env.VITE_GOOGLE_SHEET_WEBHOOK_URL ||
   "https://script.google.com/macros/s/AKfycbx2TkyO-GiEcBHwR-bNUUdUf_dRyKvL12z8gGYSPAKPGYOXdotv0u-ex0Ttq-wYvCVL/exec";
 
+const emptySubscribe = () => () => {};
+
 export default function Hero({ onOpenProducts }) {
   const [activeSlide, setActiveSlide] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
+  const navMounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
   const menuRef = useRef(null);
   const touchStartRef = useRef(null);
   const sentTimerRef = useRef(null);
@@ -270,8 +277,10 @@ export default function Hero({ onOpenProducts }) {
         <div className="hero-warm-scrim" />
       </div>
 
-      {/* Minimal Luxury Top Navbar */}
-      <header className="hero-nav">
+      {/* Minimal Luxury Top Navbar (renders inline for SSR/hydration, portals after mount) */}
+      {(() => {
+        const navHeader = (
+          <header className="hero-nav">
         <div className="hero-menu-wrap" ref={menuRef}>
           <button
             type="button"
@@ -369,41 +378,49 @@ export default function Hero({ onOpenProducts }) {
             Enquire
           </button>
         </div>
-      </header>
+          </header>
+        );
+        return navMounted ? createPortal(navHeader, document.body) : navHeader;
+      })()}
 
       {/* Editorial Left Column */}
       <div className="hero-body">
         <div className="hero-editorial">
           <p className="hero-eyebrow">EST. 1979 · COIMBATORE, INDIA</p>
 
-          <h1 className="hero-headline">
+          <p className="hero-headline">
             Crafted from nature.
             <br />
             <em>Made for tomorrow.</em>
-            <span className="sr-only">
-              {" "}
-              — Bulk Yarn, Recycled Fibre, Greige Fabric &amp; Garment Manufacturer in Coimbatore, India
-            </span>
+          </p>
+
+          <h1 className="hero-subhead-h1">
+            Bulk Yarn, Recycled Fibre, Greige Fabric &amp; OEM Garment
+            Manufacturer in Coimbatore, India — supplying all Indian states
+            &amp; worldwide.
           </h1>
 
           <p className="hero-subcopy">
             Sustainable textiles, from recycled cotton to refined garments.
-            <span className="hero-subcopy-geo">
-              Mill-direct bulk yarn, fibre, greige fabric &amp; OEM garments —
-              supplying all states in India &amp; worldwide.
-            </span>
           </p>
 
           <div className="hero-actions">
-            <button
-              type="button"
+            <a
+              href={`/products/${currentSlide.id}`}
               className="hero-btn-primary"
-              onClick={() => {
-                if (typeof onOpenProducts === "function") {
-                  onOpenProducts(currentSlide.id);
-                } else {
-                  const el = document.getElementById("products");
-                  if (el) el.scrollIntoView({ behavior: "smooth" });
+              onClick={(e) => {
+                if (
+                  !e.defaultPrevented &&
+                  e.button === 0 &&
+                  !e.metaKey &&
+                  !e.ctrlKey &&
+                  !e.shiftKey &&
+                  !e.altKey
+                ) {
+                  if (typeof onOpenProducts === "function") {
+                    e.preventDefault();
+                    onOpenProducts(currentSlide.id);
+                  }
                 }
               }}
             >
@@ -411,7 +428,7 @@ export default function Hero({ onOpenProducts }) {
               <span className="hero-btn-arrow" aria-hidden="true">
                 →
               </span>
-            </button>
+            </a>
           </div>
         </div>
       </div>
@@ -628,9 +645,6 @@ export default function Hero({ onOpenProducts }) {
                       </option>
                       <option value="Fabrics (Greige / Yarn-Dyed / Woven)">
                         Fabrics (Greige / Yarn-Dyed / Woven)
-                      </option>
-                      <option value="Towels & Home Textiles">
-                        Towels &amp; Home Textiles
                       </option>
                       <option value="Garments (OEM / Bulk Manufacturing)">
                         Garments (OEM / Bulk Manufacturing)

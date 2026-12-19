@@ -8,7 +8,7 @@ const CAPABILITY_PILLARS = [
     id: 'spinning',
     num: '01',
     title: 'Precision Ring-Spinning & Compact Yarns',
-    tag: 'Ne 1/6 – Ne 1/120',
+    tag: '2s – 100s Ne',
     description:
       'Engineered across carded, combed, compact, and sustainable blended counts. Every lot undergoes Uster evenness testing, controlled hairiness grading, and moisture conditioning so downstream knitting and weaving lines run with minimal breakages.',
     specs: ['Single & Multi-Ply', 'Auto-Coned & Spliced', 'Uster Lab Tested', 'Low Hairiness'],
@@ -57,10 +57,10 @@ const METRICS = [
   },
   {
     id: 'divisions',
-    target: 5,
+    target: 4,
     suffix: ' Verticals',
     title: 'Integrated Product Lines',
-    note: 'Raw Fibres, Engineered Yarns, Fabrics, Towels, and OEM Garments.',
+    note: 'Raw Fibres, Engineered Yarns, Fabrics, and OEM Garments.',
   },
 ];
 
@@ -213,15 +213,15 @@ export default function Heritage() {
             <p className="heritage-lead">
               For over 45 years in the Coimbatore spinning belt, Uma Yarns &amp; Fibres has
               operated as a dedicated B2B textile manufacturer—supplying bulk recycled
-              fibres, precision yarns (Ne 2s–100s / 1/6–1/120), 50,000+ m/month of greige
+              fibres, precision yarns (2s–100s Ne), 50,000+ m/month of greige
               and knitted fabrics, and OEM garments with an 80% global export share.
             </p>
 
             <p className="heritage-body-copy">
               Every lot is managed from raw bale selection to container-load and bale-level
-              MOQ dispatch. We serve domestic Tamil Nadu &amp; pan-India textile hubs
+              MOQ dispatch. We serve all Indian states
               and international importers via
-              Tuticorin and Chennai ports with GOTS, GRS, BCI, OCS, and OEKO-TEX certified
+              Tuticorin and Chennai ports with GOTS, GRS, BCI, OCS, OEKO-TEX, and Fairtrade certified
               quality.
             </p>
           </div>

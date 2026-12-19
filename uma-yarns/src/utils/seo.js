@@ -3,17 +3,48 @@ import { PRODUCT_CATEGORIES } from '../pages/products/productsData.js';
 export const SITE_URL = 'https://www.umayarnsandfibres.com';
 
 const HOME_SEO = {
-  title:
-    'UMA Yarns & Fibres | Bulk Yarn, Fibre, Greige Fabric & Garment Manufacturer in Coimbatore, Tamil Nadu',
+  title: 'Bulk Yarn & Recycled Fibre, Coimbatore | UMA Yarns & Fibres',
   description:
-    'UMA Yarns & Fibres is a bulk textile manufacturer in Coimbatore, Tamil Nadu, India supplying recycled cotton & viscose fibres, ring-spun & compact yarns, greige & knitted fabrics, and OEM garments worldwide.',
+    'Mill-direct bulk yarn, recycled cotton fibre, greige fabric & OEM garments from Coimbatore, India. Supplying all Indian states & global exports.',
   canonical: `${SITE_URL}/`,
   ogImage: `${SITE_URL}/hero-og.jpg`,
 };
 
+function clampDescription(text, max = 155) {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${(lastSpace > 80 ? cut.slice(0, lastSpace) : cut).replace(/[.,;:\s]+$/, '')}.`;
+}
+
+function formatProductTitle(name) {
+  const full = `${name} | Bulk Supplier, Coimbatore | UMA`;
+  if (full.length <= 60) return full;
+  const short = `${name} | Bulk Supplier | UMA`;
+  if (short.length <= 60) return short;
+  return `${name.slice(0, 60 - ' | UMA'.length).trim()} | UMA`;
+}
+
+function buildProductDescription(product) {
+  const base = `${product.name}: ${product.summary}`;
+  const suffix = ' Bulk supply from Coimbatore across India & worldwide.';
+  if (base.length + suffix.length <= 155) return `${base}${suffix}`;
+  return clampDescription(base, 155);
+}
+
+function buildWebSiteNode() {
+  return {
+    '@type': 'WebSite',
+    '@id': `${SITE_URL}/#website`,
+    url: `${SITE_URL}/`,
+    name: 'UMA Yarns & Fibres',
+    publisher: { '@id': `${SITE_URL}/#organization` },
+  };
+}
+
 function buildOrganizationNode() {
   return {
-    '@context': 'https://schema.org',
     '@type': ['Organization', 'LocalBusiness'],
     '@id': `${SITE_URL}/#organization`,
     name: 'Uma Yarns and Fibres',
@@ -53,16 +84,105 @@ function buildOrganizationNode() {
       'Bamboo and Linen Blended Textiles',
       'OEM Garment Manufacturing',
     ],
-    hasMap: 'https://maps.app.goo.gl/tybVJ3AzRNeucAmh8',
-    areaServed: [{ '@type': 'Country', name: 'India' }, 'All States in India', 'Worldwide'],
+    areaServed: [
+      { '@type': 'AdministrativeArea', name: 'Tamil Nadu' },
+      { '@type': 'Country', name: 'India' },
+    ],
+  };
+}
+
+function buildDivisionsItemList() {
+  return {
+    '@type': 'ItemList',
+    '@id': `${SITE_URL}/#divisions`,
+    name: 'Bulk Textile Manufacturing Divisions',
+    numberOfItems: PRODUCT_CATEGORIES.length,
+    itemListElement: PRODUCT_CATEGORIES.map((cat, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: `${cat.name} Division`,
+      url: `${SITE_URL}/products/${cat.id}`,
+    })),
   };
 }
 
 export function getRouteSeo({ view = 'home', categoryId = 'fiber', productId = null } = {}) {
+  if (view === 'not-found') {
+    return {
+      title: '404 — Page Not Found | UMA Yarns & Fibres',
+      description: 'The requested page or product specification could not be found.',
+      canonical: null,
+      ogImage: HOME_SEO.ogImage,
+      robots: 'noindex, nofollow',
+      jsonLd: [],
+    };
+  }
+
+  if (view === 'products-hub') {
+    const hubUrl = `${SITE_URL}/products`;
+    const title = 'All Textile Divisions & Bulk Catalog | UMA Yarns & Fibres';
+    const description =
+      'Browse Fiber, Yarns, Fabrics & OEM Garments from UMA Yarns & Fibres, Coimbatore. Mill-direct bulk textile supply across all India & worldwide.';
+    return {
+      title,
+      description,
+      canonical: hubUrl,
+      ogImage: HOME_SEO.ogImage,
+      robots: 'index, follow',
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@graph': [
+            buildWebSiteNode(),
+            buildOrganizationNode(),
+            {
+              '@type': 'CollectionPage',
+              '@id': `${hubUrl}#webpage`,
+              url: hubUrl,
+              name: title,
+              description,
+              isPartOf: { '@id': `${SITE_URL}/#website` },
+              breadcrumb: { '@id': `${hubUrl}#breadcrumb` },
+              mainEntity: { '@id': `${SITE_URL}/#divisions` },
+            },
+            {
+              '@type': 'BreadcrumbList',
+              '@id': `${hubUrl}#breadcrumb`,
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+                { '@type': 'ListItem', position: 2, name: 'Products', item: hubUrl },
+              ],
+            },
+            buildDivisionsItemList(),
+          ],
+        },
+      ],
+    };
+  }
+
   if (view !== 'products') {
     return {
       ...HOME_SEO,
-      jsonLd: [buildOrganizationNode()],
+      robots: 'index, follow',
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@graph': [
+            buildWebSiteNode(),
+            buildOrganizationNode(),
+            {
+              '@type': 'WebPage',
+              '@id': `${SITE_URL}/#webpage`,
+              url: `${SITE_URL}/`,
+              name: HOME_SEO.title,
+              description: HOME_SEO.description,
+              isPartOf: { '@id': `${SITE_URL}/#website` },
+              about: { '@id': `${SITE_URL}/#organization` },
+            },
+            buildDivisionsItemList(),
+          ],
+        },
+      ],
     };
   }
 
@@ -92,45 +212,66 @@ export function getRouteSeo({ view = 'home', categoryId = 'fiber', productId = n
       });
     }
 
+    const materialSpec = (product.specs || []).find((s) =>
+      /composition|material|fibre/i.test(s.label)
+    );
+    const title = formatProductTitle(product.name);
+    const description = buildProductDescription(product);
+
     return {
-      title: `${product.name} — Bulk ${category.name} Supplier India | UMA Yarns & Fibres Coimbatore`,
-      description: `${product.name}: ${product.summary} Supplied in bulk from Coimbatore across all states in India & worldwide.`,
+      title,
+      description,
       canonical: url,
       ogImage: imgUrl,
+      robots: 'index, follow',
       jsonLd: [
         {
           '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+          '@graph': [
+            buildWebSiteNode(),
+            buildOrganizationNode(),
             {
-              '@type': 'ListItem',
-              position: 2,
-              name: category.name,
-              item: `${SITE_URL}/products/${category.id}`,
+              '@type': 'WebPage',
+              '@id': `${url}#webpage`,
+              url,
+              name: title,
+              description,
+              isPartOf: { '@id': `${SITE_URL}/#website` },
+              breadcrumb: { '@id': `${url}#breadcrumb` },
+              mainEntity: { '@id': `${url}#product` },
             },
-            { '@type': 'ListItem', position: 3, name: product.name, item: url },
+            {
+              '@type': 'BreadcrumbList',
+              '@id': `${url}#breadcrumb`,
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+                {
+                  '@type': 'ListItem',
+                  position: 2,
+                  name: category.name,
+                  item: `${SITE_URL}/products/${category.id}`,
+                },
+                { '@type': 'ListItem', position: 3, name: product.name, item: url },
+              ],
+            },
+            {
+              '@type': 'Product',
+              '@id': `${url}#product`,
+              name: product.name,
+              description: product.summary,
+              image: imgUrl,
+              category: category.divisionTitle || category.name,
+              material: materialSpec ? materialSpec.value : category.divisionTitle,
+              countryOfOrigin: { '@type': 'Country', name: 'India' },
+              brand: {
+                '@type': 'Brand',
+                name: 'UMA Yarns & Fibres',
+              },
+              manufacturer: { '@id': `${SITE_URL}/#organization` },
+              additionalProperty,
+              url,
+            },
           ],
-        },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'Product',
-          name: product.name,
-          description: product.summary,
-          image: imgUrl,
-          category: category.divisionTitle || category.name,
-          brand: {
-            '@type': 'Brand',
-            name: 'UMA Yarns & Fibres',
-          },
-          manufacturer: {
-            '@type': 'Organization',
-            '@id': `${SITE_URL}/#organization`,
-            name: 'Uma Yarns and Fibres',
-            url: `${SITE_URL}/`,
-          },
-          additionalProperty,
-          url,
         },
       ],
     };
@@ -140,28 +281,43 @@ export function getRouteSeo({ view = 'home', categoryId = 'fiber', productId = n
   const divImg = category.heroImage
     ? `${SITE_URL}${category.heroImage}`
     : `${SITE_URL}/hero-og.jpg`;
+  const divTitle = `Bulk ${category.name} Supplier, Coimbatore | UMA Yarns & Fibres`;
+  const divDesc = clampDescription(
+    `${category.description} Mill-direct bulk supply across India & worldwide.`,
+    155
+  );
 
   return {
-    title: `${category.name} Division — Bulk ${category.divisionTitle} | UMA Yarns & Fibres`,
-    description: `${category.description} Bulk mill-direct supply from Coimbatore across all states in India and worldwide.`,
+    title: divTitle,
+    description: divDesc,
     canonical: divUrl,
     ogImage: divImg,
+    robots: 'index, follow',
     jsonLd: [
       {
         '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: category.name, item: divUrl },
+        '@graph': [
+          buildWebSiteNode(),
+          buildOrganizationNode(),
+          {
+            '@type': 'CollectionPage',
+            '@id': `${divUrl}#webpage`,
+            url: divUrl,
+            name: `${category.name} — ${category.divisionTitle}`,
+            description: divDesc,
+            isPartOf: { '@id': `${SITE_URL}/#website` },
+            breadcrumb: { '@id': `${divUrl}#breadcrumb` },
+            publisher: { '@id': `${SITE_URL}/#organization` },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            '@id': `${divUrl}#breadcrumb`,
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: category.name, item: divUrl },
+            ],
+          },
         ],
-      },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'CollectionPage',
-        name: `${category.name} — ${category.divisionTitle}`,
-        description: category.description,
-        url: divUrl,
-        publisher: { '@id': `${SITE_URL}/#organization` },
       },
     ],
   };
@@ -184,23 +340,32 @@ export function applyRouteSeo(route) {
 
   document.title = meta.title;
   setMetaTag('name', 'description', meta.description);
+  setMetaTag('name', 'robots', meta.robots || 'index, follow');
   setMetaTag('property', 'og:title', meta.title);
   setMetaTag('property', 'og:description', meta.description);
-  setMetaTag('property', 'og:url', meta.canonical);
+  setMetaTag('property', 'og:url', meta.canonical || `${SITE_URL}/`);
   setMetaTag('property', 'og:image', meta.ogImage);
   setMetaTag('name', 'twitter:title', meta.title);
   setMetaTag('name', 'twitter:description', meta.description);
   setMetaTag('name', 'twitter:image', meta.ogImage);
 
   let canonicalEl = document.head.querySelector('link[rel="canonical"]');
-  if (!canonicalEl) {
-    canonicalEl = document.createElement('link');
-    canonicalEl.setAttribute('rel', 'canonical');
-    document.head.appendChild(canonicalEl);
+  if (meta.canonical) {
+    if (!canonicalEl) {
+      canonicalEl = document.createElement('link');
+      canonicalEl.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalEl);
+    }
+    canonicalEl.setAttribute('href', meta.canonical);
+  } else if (canonicalEl) {
+    canonicalEl.remove();
   }
-  canonicalEl.setAttribute('href', meta.canonical);
 
   let ldEl = document.head.querySelector('#uma-route-jsonld');
+  if (!meta.jsonLd?.length) {
+    if (ldEl) ldEl.remove();
+    return;
+  }
   if (!ldEl) {
     ldEl = document.createElement('script');
     ldEl.id = 'uma-route-jsonld';

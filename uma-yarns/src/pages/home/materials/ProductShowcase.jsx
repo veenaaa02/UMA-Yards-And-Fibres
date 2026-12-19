@@ -28,6 +28,17 @@ const DIVISIONS = [
   },
 ];
 
+function shouldInterceptNavClick(e) {
+  return (
+    !e.defaultPrevented &&
+    e.button === 0 &&
+    !e.metaKey &&
+    !e.ctrlKey &&
+    !e.shiftKey &&
+    !e.altKey
+  );
+}
+
 export default function ProductShowcase({ onOpenCategory }) {
   const handleSelectDivision = (divisionId) => {
     if (typeof onOpenCategory === 'function') {
@@ -64,12 +75,17 @@ export default function ProductShowcase({ onOpenCategory }) {
 
         <div className="showcase-diagonal-strip">
           {DIVISIONS.map((item, idx) => (
-            <button
+            <a
               key={item.id}
-              type="button"
+              href={`/products/${item.id}`}
               className={`showcase-panel showcase-panel-${idx + 1}`}
               aria-label={`Explore ${item.title} division (${item.stage})`}
-              onClick={() => handleSelectDivision(item.id)}
+              onClick={(e) => {
+                if (shouldInterceptNavClick(e)) {
+                  e.preventDefault();
+                  handleSelectDivision(item.id);
+                }
+              }}
             >
               <img
                 src={item.image}
@@ -84,7 +100,7 @@ export default function ProductShowcase({ onOpenCategory }) {
                 <span className="showcase-panel-title">{item.title}</span>
                 <span className="showcase-panel-stage">{item.stage}</span>
               </span>
-            </button>
+            </a>
           ))}
         </div>
       </div>

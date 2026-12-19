@@ -24,6 +24,28 @@
     </image:image>
   </url>
   <url>
+    <loc>https://www.umayarnsandfibres.com/products</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://www.umayarnsandfibres.com/cat-olive-fiber.webp</image:loc>
+      <image:title>Fiber Division — UMA Yarns &amp; Fibres</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.umayarnsandfibres.com/cat-olive-yarns.webp</image:loc>
+      <image:title>Yarns Division — UMA Yarns &amp; Fibres</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.umayarnsandfibres.com/cat-olive-fabrics.webp</image:loc>
+      <image:title>Fabrics Division — UMA Yarns &amp; Fibres</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.umayarnsandfibres.com/cat-olive-garments.webp</image:loc>
+      <image:title>Garments Division — UMA Yarns &amp; Fibres</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.umayarnsandfibres.com/products/fiber</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>

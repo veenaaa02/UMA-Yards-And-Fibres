@@ -1,29 +1,9 @@
 import React, { useState } from 'react';
-import { ArrowUp, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
+import { ArrowUp, Clock, Mail, Phone, ShieldCheck } from 'lucide-react';
+import { MILL_CERTIFICATIONS, MILL_HOURS_DISPLAY } from '../../data/millFacts';
 import './Footer.css';
 
-const CERTIFICATIONS = [
-  {
-    code: 'GOTS',
-    detail: 'Global Organic Textile Standard — TC lot traceable across spinning & weaving.',
-  },
-  {
-    code: 'GRS',
-    detail: 'Global Recycled Standard — Verified recycled cotton & polyester chain of custody.',
-  },
-  {
-    code: 'BCI',
-    detail: 'Better Cotton Initiative — Water-efficient sourcing from Indian farming clusters.',
-  },
-  {
-    code: 'OCS',
-    detail: 'Organic Content Standard — Third-party verified organic fibre percentage.',
-  },
-  {
-    code: 'FAIR-TRADE',
-    detail: 'Fairtrade Textile Compliance — Audited ethical labour & mill safety standards.',
-  },
-];
+const CERTIFICATIONS = MILL_CERTIFICATIONS;
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -198,13 +178,15 @@ export default function Footer({ onOpenEnquiry }) {
                   >
                     umayarnsandfibres@gmail.com
                   </a>
-                  <a
-                    href="mailto:Umatextilesindia@gmail.com"
-                    className="uma-footer-contact-link"
-                  >
-                    umatextilesindia@gmail.com
-                  </a>
                 </dd>
+              </div>
+
+              <div className="uma-footer-desk-item">
+                <dt>
+                  <Clock size={14} aria-hidden="true" />
+                  <span>Mill &amp; Trade Desk Hours</span>
+                </dt>
+                <dd>{MILL_HOURS_DISPLAY}</dd>
               </div>
 
               <div className="uma-footer-desk-item">

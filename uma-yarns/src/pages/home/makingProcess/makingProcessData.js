@@ -40,9 +40,9 @@ export const PROCESS_STAGES = [
     phase: 'Drafting & Ring-Spinning',
     nav: 'Ring Spinning',
     title: 'Precision Drafting & Compact Yarn Twist',
-    subtitle: 'Engineered across Ne 1/6 to Ne 1/120 in single and multi-ply counts under controlled mill climate.',
+    subtitle: 'Engineered across 2s to 100s Ne in single and multi-ply counts under controlled mill climate.',
     telemetry: [
-      { label: 'Count Range', value: 'Ne 1/6 – 1/120' },
+      { label: 'Count Range', value: '2s – 100s Ne' },
       { label: 'Mill Climate', value: '65% RH · 22°C' },
     ],
     specs: [],
