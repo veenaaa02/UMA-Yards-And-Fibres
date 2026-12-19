@@ -176,6 +176,12 @@ export function getRouteSeo({ view = 'home', categoryId = 'fiber', productId = n
               url: `${SITE_URL}/`,
               name: HOME_SEO.title,
               description: HOME_SEO.description,
+              primaryImageOfPage: {
+                '@type': 'ImageObject',
+                url: HOME_SEO.ogImage,
+                width: 1200,
+                height: 630,
+              },
               isPartOf: { '@id': `${SITE_URL}/#website` },
               about: { '@id': `${SITE_URL}/#organization` },
             },
