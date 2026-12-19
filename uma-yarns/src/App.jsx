@@ -147,7 +147,7 @@ export default function App() {
       <MaintenanceBanner />
       <main>
         {view === 'products' ? (
-          <Suspense fallback={<div style={{ minHeight: '100vh', background: '#faf7f1' }} />}>
+          <Suspense fallback={<div style={{ minHeight: '100vh', background: '#f3f2ec' }} />}>
             <ProductsPage
               initialCategoryId={selectedCategory}
               initialProductId={selectedProduct}
@@ -158,7 +158,7 @@ export default function App() {
           </Suspense>
         ) : (
           <>
-            <Hero onOpenProducts={() => navigateToProducts('fiber')} />
+            <Hero onOpenProducts={(categoryId = 'fiber') => navigateToProducts(categoryId)} />
             <Heritage />
             <ProductShowcase onOpenCategory={(categoryId) => navigateToProducts(categoryId)} />
             <MakingProcess />

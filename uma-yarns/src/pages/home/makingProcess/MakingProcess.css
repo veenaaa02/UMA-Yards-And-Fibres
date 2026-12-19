@@ -166,9 +166,9 @@
 .making-video-frame {
   padding: 8px;
   border-radius: 16px;
-  background: #faf7f1;
-  border: 1px solid rgba(184, 138, 82, 0.42);
-  box-shadow: 0 20px 44px -24px rgba(36, 30, 24, 0.32);
+  background: var(--bg-alabaster);
+  border: 1px solid var(--border-warm);
+  box-shadow: 0 20px 44px -24px rgba(17, 24, 39, 0.22);
 }
 
 .making-video {

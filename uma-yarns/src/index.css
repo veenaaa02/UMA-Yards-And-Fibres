@@ -2,24 +2,34 @@
 
 :root {
   color-scheme: light only;
-  /* Warm Sunlit Minimalist Palette */
-  --bg-alabaster: #f6f1e7;
-  --bg-ivory: #faf7f1;
-  --bg-oatmeal: #efe8da;
-  --surface-glass: rgba(250, 247, 241, 0.78);
-  --surface-glass-strong: rgba(250, 247, 241, 0.92);
+
+  /* =========================================================
+     THEME PRIMARY COLOUR — OLIVE & CHALK PALETTE
+     ========================================================= */
+  --primary: #364234;
+  --primary-dark: color-mix(in srgb, var(--primary) 78%, #000000);
+  --primary-soft: color-mix(in srgb, var(--primary) 10%, #f3f2ec);
+  --secondary-stone: #8c8275;
+  --secondary-sage: #9ba496;
+
+  /* Olive & Chalk Surface Palette */
+  --bg-alabaster: #f3f2ec;
+  --bg-ivory: #f3f2ec;
+  --bg-oatmeal: #e8e6dd;
+  --surface-glass: rgba(243, 242, 236, 0.86);
+  --surface-glass-strong: rgba(243, 242, 236, 0.94);
 
   /* Ink & Typography */
-  --ink-espresso: #241e18;
-  --ink-taupe: #5e5347;
-  --ink-muted: #8a7d6d;
+  --ink-espresso: #262c24;
+  --ink-taupe: #5e5951;
+  --ink-muted: #8c8275;
 
-  /* Industrial Craft Accents */
-  --accent-terracotta: #a85d38;
-  --accent-terracotta-deep: #8c4b2b;
-  --accent-brass: #b88a52;
-  --border-warm: rgba(36, 30, 24, 0.12);
-  --border-strong: rgba(36, 30, 24, 0.22);
+  /* Primary & Secondary Accents */
+  --accent-terracotta: var(--primary);
+  --accent-terracotta-deep: var(--primary-dark);
+  --accent-brass: var(--secondary-sage);
+  --border-warm: rgba(54, 66, 52, 0.14);
+  --border-strong: rgba(54, 66, 52, 0.25);
 
   /* Shadows */
   --shadow-soft: 0 18px 45px rgba(58, 42, 26, 0.08);

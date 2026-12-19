@@ -5,12 +5,9 @@
 .uma-footer {
   position: relative;
   width: 100%;
-  background:
-    radial-gradient(ellipse at 18% 0%, rgba(168, 133, 56, 0.14) 0%, transparent 52%),
-    radial-gradient(ellipse at 86% 85%, rgba(184, 138, 82, 0.09) 0%, transparent 48%),
-    #1d1712;
-  color: var(--bg-alabaster);
-  border-top: 1px solid rgba(184, 138, 82, 0.32);
+  background: var(--primary);
+  color: #ffffff;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
   overflow: hidden;
   isolation: isolate;
 }
@@ -21,19 +18,19 @@
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.22;
+  opacity: 0.35;
   background-image:
     repeating-linear-gradient(
       90deg,
-      rgba(250, 247, 241, 0.04) 0px,
-      rgba(250, 247, 241, 0.04) 1px,
+      rgba(255, 255, 255, 0.04) 0px,
+      rgba(255, 255, 255, 0.04) 1px,
       transparent 1px,
       transparent 14px
     ),
     repeating-linear-gradient(
       0deg,
-      rgba(250, 247, 241, 0.03) 0px,
-      rgba(250, 247, 241, 0.03) 1px,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 1px,
       transparent 1px,
       transparent 14px
     );
@@ -82,10 +79,10 @@
   width: 46px;
   height: 46px;
   object-fit: contain;
-  background: var(--bg-ivory);
+  background: #ffffff;
   border-radius: 6px;
   padding: 4px;
-  border: 1px solid rgba(184, 138, 82, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   flex-shrink: 0;
   display: block;
 }
@@ -94,15 +91,15 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  border: 1px solid rgba(184, 138, 82, 0.7);
-  background: rgba(250, 247, 241, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.1);
   display: grid;
   place-items: center;
   font-family: var(--font-serif);
   font-size: 1.35rem;
   font-weight: 600;
-  color: #d6855c;
-  box-shadow: inset 0 0 0 3px rgba(29, 23, 18, 0.9);
+  color: #ffffff;
+  box-shadow: inset 0 0 0 3px var(--primary);
   flex-shrink: 0;
 }
 
@@ -111,7 +108,7 @@
   font-size: 1.32rem;
   font-weight: 600;
   letter-spacing: 0.03em;
-  color: var(--bg-ivory);
+  color: #ffffff;
   line-height: 1.15;
 }
 
@@ -120,14 +117,14 @@
   font-size: 0.64rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent-brass);
+  color: rgba(255, 255, 255, 0.78);
   margin-top: 0.2rem;
 }
 
 .uma-footer-brand-desc {
   font-size: 0.92rem;
   line-height: 1.68;
-  color: rgba(246, 241, 231, 0.7);
+  color: rgba(255, 255, 255, 0.8);
   max-width: 46ch;
 }
 
@@ -135,7 +132,7 @@
 .uma-footer-certs {
   margin-top: 0.35rem;
   padding-top: 1.1rem;
-  border-top: 1px solid rgba(246, 241, 231, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
@@ -149,7 +146,7 @@
   font-size: 0.66rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(246, 241, 231, 0.58);
+  color: rgba(255, 255, 255, 0.68);
 }
 
 .uma-footer-cert-pills {
@@ -161,30 +158,30 @@
 .uma-footer-cert-pill {
   padding: 0.3rem 0.65rem;
   border-radius: 999px;
-  border: 1px solid rgba(246, 241, 231, 0.18);
-  background: rgba(250, 247, 241, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
   font-family: var(--font-mono);
   font-size: 0.64rem;
   letter-spacing: 0.06em;
-  color: rgba(246, 241, 231, 0.78);
+  color: rgba(255, 255, 255, 0.86);
   transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
 .uma-footer-cert-pill:hover {
-  border-color: var(--accent-brass);
-  color: var(--bg-ivory);
+  border-color: #ffffff;
+  color: #ffffff;
 }
 
 .uma-footer-cert-pill.is-active {
-  background: var(--accent-terracotta);
-  border-color: var(--accent-terracotta);
-  color: var(--bg-ivory);
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--primary);
 }
 
 .uma-footer-cert-note {
   font-size: 0.8rem;
   line-height: 1.5;
-  color: rgba(246, 241, 231, 0.64);
+  color: rgba(255, 255, 255, 0.76);
   min-height: 2.2em;
   max-width: 52ch;
 }
@@ -196,9 +193,9 @@
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent-brass);
+  color: #ffffff;
   padding-bottom: 0.45rem;
-  border-bottom: 1px solid rgba(246, 241, 231, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 /* Mill & Dispatch Desk */
@@ -216,14 +213,14 @@
   font-size: 0.66rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(246, 241, 231, 0.54);
+  color: rgba(255, 255, 255, 0.66);
 }
 
 .uma-footer-desk-item dd {
   margin-top: 0.2rem;
   font-size: 0.92rem;
   line-height: 1.5;
-  color: var(--bg-alabaster);
+  color: #ffffff;
 }
 
 .uma-footer-mail-list {
@@ -233,13 +230,13 @@
 }
 
 .uma-footer-contact-link {
-  color: var(--bg-alabaster);
+  color: #ffffff;
   transition: color 0.2s ease;
   word-break: break-word;
 }
 
 .uma-footer-contact-link:hover {
-  color: #d6855c;
+  color: rgba(255, 255, 255, 0.74);
 }
 
 .uma-footer-map-wrap {
@@ -248,8 +245,8 @@
   height: 170px;
   border-radius: 6px;
   overflow: hidden;
-  border: 1px solid rgba(184, 138, 82, 0.38);
-  background: rgba(29, 23, 18, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.15);
 }
 
 .uma-footer-map {
@@ -266,12 +263,12 @@
   font-size: 0.66rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent-brass);
+  color: rgba(255, 255, 255, 0.86);
   transition: color 0.2s ease;
 }
 
 .uma-footer-map-link:hover {
-  color: #d6855c;
+  color: #ffffff;
 }
 
 .uma-footer-swatch-cta {
@@ -279,19 +276,20 @@
   align-self: flex-start;
   padding: 0.68rem 1.25rem;
   border-radius: 999px;
-  border: 1px solid rgba(184, 138, 82, 0.48);
-  background: rgba(184, 138, 82, 0.12);
-  color: var(--bg-ivory);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
   font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
 }
 
 .uma-footer-swatch-cta:hover {
-  background: var(--accent-terracotta);
-  border-color: var(--accent-terracotta);
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--primary);
   transform: translateY(-1px);
 }
 
@@ -299,7 +297,7 @@
 
 .uma-footer-bottom {
   padding-top: 1.5rem;
-  border-top: 1px solid rgba(246, 241, 231, 0.12);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -311,7 +309,7 @@
   font-family: var(--font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.06em;
-  color: rgba(246, 241, 231, 0.54);
+  color: rgba(255, 255, 255, 0.68);
 }
 
 .uma-footer-selvedge-mark {
@@ -322,13 +320,13 @@
   font-size: 0.66rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(246, 241, 231, 0.68);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .uma-footer-diamond {
   width: 6px;
   height: 6px;
-  background: var(--accent-brass);
+  background: #ffffff;
   transform: rotate(45deg);
 }
 
@@ -340,12 +338,12 @@
   font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(246, 241, 231, 0.72);
+  color: rgba(255, 255, 255, 0.8);
   transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .uma-footer-top-link:hover {
-  color: #d6855c;
+  color: #ffffff;
   transform: translateY(-1px);
 }
 

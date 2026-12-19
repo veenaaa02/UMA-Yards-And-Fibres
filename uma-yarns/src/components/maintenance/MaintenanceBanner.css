@@ -7,9 +7,9 @@
   min-height: 34px;
   padding: 0.45rem 2.5rem;
   box-sizing: border-box;
-  background: #241e18;
-  color: #faf7f1;
-  border-bottom: 1px solid rgba(184, 138, 82, 0.35);
+  background: var(--primary, #043466);
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
   display: flex;
   align-items: center;
   justify-content: center;

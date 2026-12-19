@@ -1,198 +1,109 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
-import UmaRotatingLogo from '../../components/logo/UmaRotatingLogo';
-import './Hero.css';
+import React, { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import UmaRotatingLogo from "../../components/logo/UmaRotatingLogo";
+import "./Hero.css";
 
-const HERO_IMAGE = '/hero-image.webp';
+const SLIDE_INTERVAL_MS = 4000;
 
-const ACTIVE_MATERIAL = {
-  id: 'cotton-greige',
-  name: '100% Cotton Greige',
-  yarnCount: 'Ne 40/1 Combed',
-  gsm: '145 GSM',
-  density: '132 × 72 EPI/PPI',
-  weave: 'plain',
-  palette: {
-    base: '#EFE6D8',
-    warp: '#E6DAC6',
-    weft: '#F7F1E6',
-    shadow: '#CBBCA4',
-    highlight: '#FFFBF3',
+const HERO_SLIDES = [
+  {
+    id: "fiber",
+    num: "01",
+    division: "Fiber",
+    image: "/hero-olive-fiber.webp",
+    alt: "Raw cotton bolls and combed natural organic cotton fibres on chalk linen",
   },
-};
-
-/**
- * Fallback woven-fabric canvas rendered behind hero-image.png so the stage
- * never flashes blank while loading.
- */
-function renderSunlitWeaveCanvas(canvas, material) {
-  if (!canvas) return '';
-  const width = 1600;
-  const height = 1000;
-  canvas.width = width;
-  canvas.height = height;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return '';
-
-  const { base, warp, weft, shadow, highlight } = material.palette;
-
-  const baseGrad = ctx.createLinearGradient(0, 0, width, height);
-  baseGrad.addColorStop(0, highlight);
-  baseGrad.addColorStop(0.45, base);
-  baseGrad.addColorStop(1, warp);
-  ctx.fillStyle = baseGrad;
-  ctx.fillRect(0, 0, width, height);
-
-  for (let i = 0; i < 7; i++) {
-    const cx = width * (0.32 + i * 0.12);
-    const foldGrad = ctx.createLinearGradient(cx - 190, 0, cx + 190, height * 0.65);
-    foldGrad.addColorStop(0, 'rgba(255, 252, 244, 0)');
-    foldGrad.addColorStop(0.38, `${highlight}99`);
-    foldGrad.addColorStop(0.64, `${shadow}55`);
-    foldGrad.addColorStop(1, 'rgba(255, 252, 244, 0)');
-    ctx.fillStyle = foldGrad;
-    ctx.beginPath();
-    ctx.moveTo(cx - 240, 0);
-    ctx.bezierCurveTo(
-      cx - 80,
-      height * 0.35,
-      cx + 140,
-      height * 0.65,
-      cx - 60,
-      height
-    );
-    ctx.lineTo(cx + 260, height);
-    ctx.bezierCurveTo(
-      cx + 340,
-      height * 0.6,
-      cx + 120,
-      height * 0.3,
-      cx + 210,
-      0
-    );
-    ctx.closePath();
-    ctx.fill();
-  }
-
-  const step = 6;
-  ctx.lineWidth = 1.25;
-
-  for (let x = 0; x < width; x += step) {
-    const waveOffset = Math.sin(x * 0.008) * 14;
-    ctx.strokeStyle = x % (step * 2) === 0 ? `${warp}AA` : `${highlight}88`;
-    ctx.beginPath();
-    ctx.moveTo(x, 0);
-    ctx.quadraticCurveTo(x + waveOffset, height * 0.5, x - waveOffset * 0.6, height);
-    ctx.stroke();
-  }
-
-  for (let y = 0; y < height; y += step) {
-    const drift = Math.cos(y * 0.01) * 12;
-    ctx.strokeStyle = y % (step * 3) === 0 ? `${shadow}38` : `${weft}99`;
-    ctx.lineWidth = 1.1;
-
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    ctx.bezierCurveTo(
-      width * 0.33,
-      y + drift,
-      width * 0.66,
-      y - drift * 0.7,
-      width,
-      y + drift * 0.4
-    );
-    ctx.stroke();
-  }
-
-  const sunGlow = ctx.createRadialGradient(
-    width * 0.72,
-    height * 0.34,
-    40,
-    width * 0.72,
-    height * 0.34,
-    width * 0.52
-  );
-  sunGlow.addColorStop(0, 'rgba(255, 250, 236, 0.58)');
-  sunGlow.addColorStop(0.55, 'rgba(250, 240, 220, 0.16)');
-  sunGlow.addColorStop(1, 'rgba(246, 241, 231, 0)');
-  ctx.fillStyle = sunGlow;
-  ctx.fillRect(0, 0, width, height);
-
-  return canvas.toDataURL('image/png');
-}
+  {
+    id: "yarns",
+    num: "02",
+    division: "Yarns",
+    image: "/hero-olive-yarns.webp",
+    alt: "Precision ring-spun ecru cotton yarn cones on warm chalk and stone fabric",
+  },
+  {
+    id: "fabrics",
+    num: "03",
+    division: "Fabrics",
+    image: "/hero-olive-fabrics.webp",
+    alt: "Woven chalk linen, warm stone cotton, and deep olive green textile bolts",
+  },
+  {
+    id: "garments",
+    num: "04",
+    division: "Garments",
+    image: "/hero-olive-garments.webp",
+    alt: "Tailored deep olive, sage, and chalk garments hanging on a brushed steel rail",
+  },
+];
 
 const INITIAL_ENQUIRY = {
-  contactName: '',
-  company: '',
-  email: '',
-  phone: '',
-  category: 'Yarns (Ring-Spun / Compact / Blended)',
-  volume: '',
-  destination: '',
-  requirements: '',
+  contactName: "",
+  company: "",
+  email: "",
+  phone: "",
+  category: "Yarns (Ring-Spun / Compact / Blended)",
+  volume: "",
+  destination: "",
+  requirements: "",
 };
 
+const SHEET_WEBHOOK_URL =
+  import.meta.env.VITE_GOOGLE_SHEET_WEBHOOK_URL ||
+  "https://script.google.com/macros/s/AKfycbx2TkyO-GiEcBHwR-bNUUdUf_dRyKvL12z8gGYSPAKPGYOXdotv0u-ex0Ttq-wYvCVL/exec";
+
 export default function Hero({ onOpenProducts }) {
+  const [activeSlide, setActiveSlide] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
   const sentTimerRef = useRef(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [justSent, setJustSent] = useState(false);
-  const [photoVisible, setPhotoVisible] = useState(true);
-  const [canvasFallbackSrc, setCanvasFallbackSrc] = useState('');
-
-  // 2.5x Pick-Glass Thread Loupe
-  const [loupeActive, setLoupeActive] = useState(false);
-  const [loupePos, setLoupePos] = useState({
-    clientX: 0,
-    clientY: 0,
-    bgX: 0,
-    bgY: 0,
-    bgWidth: 0,
-    bgHeight: 0,
-    visible: false,
-  });
 
   // B2B Enquiry Slide-Over Drawer
   const [enquiryOpen, setEnquiryOpen] = useState(false);
-  const [submittedRef, setSubmittedRef] = useState('');
+  const [submittedRef, setSubmittedRef] = useState("");
   const [formState, setFormState] = useState(INITIAL_ENQUIRY);
 
-  const heroRef = useRef(null);
-  const canvasRef = useRef(null);
-
-  // Render fallback canvas once on mount
+  // Auto-advance every 4 seconds (pauses while menu or enquiry drawer is open)
   useEffect(() => {
-    const dataUrl = renderSunlitWeaveCanvas(canvasRef.current, ACTIVE_MATERIAL);
-    setCanvasFallbackSrc(dataUrl);
-  }, []);
+    if (enquiryOpen) return undefined;
+    const timer = window.setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, SLIDE_INTERVAL_MS);
+    return () => window.clearInterval(timer);
+  }, [activeSlide, enquiryOpen]);
 
-  // Keyboard shortcuts: "L" toggles 2.5x Thread Loupe, "Esc" closes drawer/loupe
+  // Keyboard shortcuts: ArrowLeft/ArrowRight slide navigation, Esc closes overlays
   useEffect(() => {
     const onKeyDown = (e) => {
       const tag = e.target?.tagName?.toLowerCase();
-      const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select';
+      const isTyping =
+        tag === "input" || tag === "textarea" || tag === "select";
 
-      if (e.key === 'Escape') {
+      if (e.key === "Escape") {
         setMenuOpen(false);
         setEnquiryOpen(false);
-        setLoupeActive(false);
         return;
       }
 
-      if (!isTyping && (e.key === 'l' || e.key === 'L')) {
-        e.preventDefault();
-        setLoupeActive((prev) => !prev);
+      if (!isTyping && !enquiryOpen && e.key === "ArrowRight") {
+        setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+      } else if (!isTyping && !enquiryOpen && e.key === "ArrowLeft") {
+        setActiveSlide(
+          (prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length,
+        );
       }
     };
 
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [enquiryOpen]);
 
   // Allow any section (e.g. Footer or ProductShowcase) to open the enquiry drawer
   useEffect(() => {
     const onOpenEnquiry = () => {
-      setSubmittedRef('');
+      setSubmittedRef("");
       setEnquiryOpen(true);
     };
 
@@ -201,21 +112,21 @@ export default function Hero({ onOpenProducts }) {
       if (product?.title) {
         setFormState((prev) => ({
           ...prev,
-          category: 'Fabrics (Greige / Yarn-Dyed / Woven)',
+          category: "Fabrics (Greige / Yarn-Dyed / Woven)",
           requirements: prev.requirements
             ? prev.requirements
-            : `Enquiring about ${product.title}${product.spec ? ` (${product.spec})` : ''}.`,
+            : `Enquiring about ${product.title}${product.spec ? ` (${product.spec})` : ""}.`,
         }));
       }
-      setSubmittedRef('');
+      setSubmittedRef("");
       setEnquiryOpen(true);
     };
 
-    window.addEventListener('uma:open-enquiry', onOpenEnquiry);
-    window.addEventListener('uma:preselect-enquiry', onPreselectEnquiry);
+    window.addEventListener("uma:open-enquiry", onOpenEnquiry);
+    window.addEventListener("uma:preselect-enquiry", onPreselectEnquiry);
     return () => {
-      window.removeEventListener('uma:open-enquiry', onOpenEnquiry);
-      window.removeEventListener('uma:preselect-enquiry', onPreselectEnquiry);
+      window.removeEventListener("uma:open-enquiry", onOpenEnquiry);
+      window.removeEventListener("uma:preselect-enquiry", onPreselectEnquiry);
     };
   }, []);
 
@@ -226,52 +137,9 @@ export default function Hero({ onOpenProducts }) {
         setMenuOpen(false);
       }
     };
-    document.addEventListener('pointerdown', onPointerDown);
-    return () => document.removeEventListener('pointerdown', onPointerDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
   }, [menuOpen]);
-
-  // Pointer-reactive 3D tilt, golden sunlight sheen, and 2.5x loupe tracking
-  const handlePointerMove = (e) => {
-    const el = heroRef.current;
-    if (!el) return;
-
-    const rect = el.getBoundingClientRect();
-    const relX = (e.clientX - rect.left) / rect.width;
-    const relY = (e.clientY - rect.top) / rect.height;
-
-    const tiltX = ((relX - 0.5) * 4.5).toFixed(2);
-    const tiltY = ((0.5 - relY) * 3.5).toFixed(2);
-
-    el.style.setProperty('--tilt-x', `${tiltX}deg`);
-    el.style.setProperty('--tilt-y', `${tiltY}deg`);
-    el.style.setProperty('--sheen-x', `${(relX * 100).toFixed(1)}%`);
-    el.style.setProperty('--sheen-y', `${(relY * 100).toFixed(1)}%`);
-
-    if (loupeActive) {
-      const zoom = 2.5;
-      const lensRadius = 105;
-      const bgX = -((e.clientX - rect.left) * zoom - lensRadius);
-      const bgY = -((e.clientY - rect.top) * zoom - lensRadius);
-      setLoupePos({
-        clientX: e.clientX - lensRadius,
-        clientY: e.clientY - lensRadius,
-        bgX,
-        bgY,
-        bgWidth: rect.width * zoom,
-        bgHeight: rect.height * zoom,
-        visible: true,
-      });
-    }
-  };
-
-  const handlePointerLeave = () => {
-    const el = heroRef.current;
-    if (el) {
-      el.style.setProperty('--tilt-x', '0deg');
-      el.style.setProperty('--tilt-y', '0deg');
-    }
-    setLoupePos((prev) => ({ ...prev, visible: false }));
-  };
 
   useEffect(() => {
     return () => {
@@ -281,59 +149,100 @@ export default function Hero({ onOpenProducts }) {
 
   const openEnquiryDrawer = () => {
     if (sentTimerRef.current) clearTimeout(sentTimerRef.current);
+    setSubmitting(false);
+    setSubmitError("");
     setJustSent(false);
-    setSubmittedRef('');
+    setSubmittedRef("");
     setEnquiryOpen(true);
   };
 
-  const handleEnquirySubmit = (e) => {
+  const handleEnquirySubmit = async (e) => {
     e.preventDefault();
-    if (justSent) return;
-    setJustSent(true);
+    if (submitting || justSent) return;
+
+    setSubmitError("");
+    setSubmitting(true);
     const refId = `UYF-${Math.floor(100000 + Math.random() * 900000)}`;
-    sentTimerRef.current = setTimeout(() => {
-      setSubmittedRef(refId);
-      setJustSent(false);
-    }, 950);
+    const payload = {
+      refId,
+      submittedAt: new Date().toISOString(),
+      ...formState,
+    };
+
+    try {
+      if (SHEET_WEBHOOK_URL) {
+        await fetch(SHEET_WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8",
+          },
+          body: JSON.stringify(payload),
+        });
+      } else {
+        console.warn(
+          "VITE_GOOGLE_SHEET_WEBHOOK_URL is not set; enquiry was not posted to Google Sheets.",
+        );
+      }
+
+      setSubmitting(false);
+      setJustSent(true);
+      sentTimerRef.current = setTimeout(() => {
+        setSubmittedRef(refId);
+        setJustSent(false);
+      }, 950);
+    } catch {
+      setSubmitting(false);
+      setSubmitError(
+        "Could not send your enquiry right now. Please try again or reach us via WhatsApp.",
+      );
+    }
   };
 
   const handleCloseDrawer = () => {
     if (sentTimerRef.current) clearTimeout(sentTimerRef.current);
+    setSubmitting(false);
+    setSubmitError("");
     setJustSent(false);
     setEnquiryOpen(false);
     if (submittedRef) {
       setFormState(INITIAL_ENQUIRY);
-      setSubmittedRef('');
+      setSubmittedRef("");
     }
   };
 
-  const activeLoupeImage = photoVisible ? HERO_IMAGE : canvasFallbackSrc;
+  const goPrev = () => {
+    setActiveSlide(
+      (prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length,
+    );
+  };
+
+  const goNext = () => {
+    setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+  };
+
+  const currentSlide = HERO_SLIDES[activeSlide];
+  const progressPct = ((activeSlide + 1) / HERO_SLIDES.length) * 100;
 
   return (
-    <section
-      ref={heroRef}
-      className={`hero-shell ${loupeActive ? 'loupe-cursor' : ''}`}
-      onMouseMove={handlePointerMove}
-      onMouseLeave={handlePointerLeave}
-      aria-label="Uma Yarns and Fibres Hero"
-    >
-      {/* Full-Bleed Tactile Fabric Background Stage */}
+    <section className="hero-shell" aria-label="Uma Yarns and Fibres Hero">
+      {/* Full-Bleed 4-Slide Photography Stage */}
       <div className="hero-stage" aria-hidden="true">
-        <div className="hero-cloth-plane">
-          <canvas ref={canvasRef} className="hero-cloth-canvas" />
-          <img
-            src={HERO_IMAGE}
-            alt={ACTIVE_MATERIAL.name}
-            className={`hero-cloth-photo ${photoVisible ? 'is-visible' : ''}`}
-            fetchPriority="high"
-            decoding="async"
-            onLoad={() => setPhotoVisible(true)}
-            onError={() => setPhotoVisible(false)}
-          />
-        </div>
-        <div className="hero-sunlight-sheen" />
+        {HERO_SLIDES.map((slide, idx) => (
+          <div
+            key={slide.id}
+            className={`hero-slide ${idx === activeSlide ? "is-active" : ""}`}
+          >
+            <img
+              src={slide.image}
+              alt={slide.alt}
+              className="hero-slide-img"
+              fetchPriority={idx === 0 ? "high" : "auto"}
+              decoding="async"
+            />
+          </div>
+        ))}
         <div className="hero-warm-scrim" />
-        <div className="hero-linen-grain" />
       </div>
 
       {/* Minimal Luxury Top Navbar */}
@@ -344,7 +253,9 @@ export default function Hero({ onOpenProducts }) {
             className="hero-menu-btn"
             aria-expanded={menuOpen}
             aria-haspopup="true"
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={
+              menuOpen ? "Close navigation menu" : "Open navigation menu"
+            }
             onClick={() => setMenuOpen((prev) => !prev)}
           >
             <svg
@@ -387,9 +298,9 @@ export default function Hero({ onOpenProducts }) {
                     href="#products"
                     onClick={(e) => {
                       setMenuOpen(false);
-                      if (typeof onOpenProducts === 'function') {
+                      if (typeof onOpenProducts === "function") {
                         e.preventDefault();
-                        onOpenProducts();
+                        onOpenProducts(currentSlide.id);
                       }
                     }}
                   >
@@ -416,7 +327,11 @@ export default function Hero({ onOpenProducts }) {
           )}
         </div>
 
-        <a href="#top" className="hero-brand" aria-label="UMA Yarns & Fibres home">
+        <a
+          href="#top"
+          className="hero-brand"
+          aria-label="UMA Yarns & Fibres home"
+        >
           <UmaRotatingLogo />
         </a>
 
@@ -434,75 +349,102 @@ export default function Hero({ onOpenProducts }) {
       {/* Editorial Left Column */}
       <div className="hero-body">
         <div className="hero-editorial">
+          <p className="hero-eyebrow">EST. 1979 · COIMBATORE, INDIA</p>
+
           <h1 className="hero-headline">
-            Living Fibres,
+            Crafted from nature.
             <br />
-            <em>Woven at Mill Scale.</em>
+            <em>Made for tomorrow.</em>
           </h1>
 
           <p className="hero-subcopy">
-            <strong>
-              Bulk Yarn, Recycled Fibre, Greige Fabric &amp; Garment Manufacturer in
-              Coimbatore, Tamil Nadu.
-            </strong>{' '}
+            Sustainable textiles, from
+            <br />
+            recycled cotton to refined garments.
           </p>
 
           <div className="hero-actions">
             <button
               type="button"
               className="hero-btn-primary"
-              onClick={openEnquiryDrawer}
+              onClick={() => {
+                if (typeof onOpenProducts === "function") {
+                  onOpenProducts(currentSlide.id);
+                } else {
+                  const el = document.getElementById("products");
+                  if (el) el.scrollIntoView({ behavior: "smooth" });
+                }
+              }}
             >
-              <span>Submit B2B Enquiry</span>
-              <span aria-hidden="true">→</span>
+              <span>Explore Products</span>
+              <span className="hero-btn-arrow" aria-hidden="true">
+                →
+              </span>
             </button>
-
-            <button
-              type="button"
-              className="hero-btn-secondary"
-              onClick={() => setLoupeActive((prev) => !prev)}
-            >
-              {loupeActive ? 'Exit 2.5× Pick-Glass' : 'Inspect Weave (2.5× Loupe)'}
-            </button>
-          </div>
-
-          <div className="hero-metrics">
-            <div className="hero-metric">
-              <span className="hero-metric-val">45+ Yrs</span>
-              <span className="hero-metric-lbl">Mill Heritage</span>
-            </div>
-            <div className="hero-metric">
-              <span className="hero-metric-val">Ne 1/6–120</span>
-              <span className="hero-metric-lbl">Yarn Count Range</span>
-            </div>
-            <div className="hero-metric">
-              <span className="hero-metric-val">50,000+ m</span>
-              <span className="hero-metric-lbl">Monthly Loom Output</span>
-            </div>
-            <div className="hero-metric">
-              <span className="hero-metric-val">80%</span>
-              <span className="hero-metric-lbl">Global Export Share</span>
-            </div>
           </div>
         </div>
       </div>
 
-      {/* Interactive 2.5x Brass & Ivory Pick-Glass Thread Loupe */}
-      {loupeActive && loupePos.visible && (
-        <div
-          className="hero-loupe hero-loupe-crosshair"
-          style={{
-            transform: `translate3d(${loupePos.clientX}px, ${loupePos.clientY}px, 0)`,
-            backgroundImage: activeLoupeImage ? `url(${activeLoupeImage})` : 'none',
-            backgroundSize: `${loupePos.bgWidth}px ${loupePos.bgHeight}px`,
-            backgroundPosition: `${loupePos.bgX}px ${loupePos.bgY}px`,
-          }}
-        >
-          <span className="hero-loupe-readout">
-            2.5× · {ACTIVE_MATERIAL.density} · {ACTIVE_MATERIAL.gsm}
+      {/* Bottom Slideshow Bar: 01 / 04 Counter + Progress Track | Prev/Next Controls */}
+      <div className="hero-bottom-bar">
+        <div className="hero-counter-wrap" aria-live="polite">
+          <span className="hero-counter-text">
+            {currentSlide.num} / 0{HERO_SLIDES.length}
           </span>
+          <span className="hero-counter-track" aria-hidden="true">
+            <span
+              className="hero-counter-fill"
+              style={{ width: `${progressPct}%` }}
+            />
+          </span>
+          <span className="hero-counter-division">{currentSlide.division}</span>
         </div>
-      )}
+
+        <div className="hero-slide-controls" aria-label="Slide navigation">
+          <button
+            type="button"
+            className="hero-slide-arrow"
+            onClick={goPrev}
+            aria-label="Previous slide"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="19" y1="12" x2="5" y2="12" />
+              <polyline points="12 19 5 12 12 5" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            className="hero-slide-arrow"
+            onClick={goNext}
+            aria-label="Next slide"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </button>
+        </div>
+      </div>
 
       {/* B2B Trade Enquiry Slide-Over Drawer (portaled above all section stacking contexts) */}
       {enquiryOpen &&
@@ -521,8 +463,12 @@ export default function Hero({ onOpenProducts }) {
             >
               <div className="drawer-header">
                 <div>
-                  <div className="drawer-kicker">Mill Direct Trade Desk · Coimbatore</div>
-                  <h2 className="drawer-title">B2B Product &amp; Bulk Enquiry</h2>
+                  <div className="drawer-kicker">
+                    Mill Direct Trade Desk · Coimbatore
+                  </div>
+                  <h2 className="drawer-title">
+                    B2B Product &amp; Bulk Enquiry
+                  </h2>
                 </div>
                 <button
                   type="button"
@@ -536,14 +482,17 @@ export default function Hero({ onOpenProducts }) {
 
               {submittedRef ? (
                 <div className="drawer-success">
-                  <span className="drawer-ref">ENQUIRY REF: {submittedRef}</span>
+                  <span className="drawer-ref">
+                    ENQUIRY REF: {submittedRef}
+                  </span>
                   <h3>Enquiry Submitted</h3>
                   <p>
-                    Thank you, <strong>{formState.contactName}</strong>. Our Coimbatore
-                    export and mill production desk has logged your enquiry for{' '}
-                    <strong>{formState.category}</strong> and will reply to{' '}
-                    <strong>{formState.email}</strong> with mill pricing, count availability,
-                    and lead times within 1 business day.
+                    Thank you, <strong>{formState.contactName}</strong>. Our
+                    Coimbatore export and mill production desk has logged your
+                    enquiry for <strong>{formState.category}</strong> and will
+                    reply to <strong>{formState.email}</strong> with mill
+                    pricing, count availability, and lead times within 1
+                    business day.
                   </p>
                   <button
                     type="button"
@@ -565,7 +514,10 @@ export default function Hero({ onOpenProducts }) {
                         placeholder="Full name"
                         value={formState.contactName}
                         onChange={(e) =>
-                          setFormState({ ...formState, contactName: e.target.value })
+                          setFormState({
+                            ...formState,
+                            contactName: e.target.value,
+                          })
                         }
                       />
                     </div>
@@ -579,7 +531,10 @@ export default function Hero({ onOpenProducts }) {
                         placeholder="e.g. Atelier Sourcing GmbH"
                         value={formState.company}
                         onChange={(e) =>
-                          setFormState({ ...formState, company: e.target.value })
+                          setFormState({
+                            ...formState,
+                            company: e.target.value,
+                          })
                         }
                       />
                     </div>
@@ -660,7 +615,9 @@ export default function Hero({ onOpenProducts }) {
                     </div>
 
                     <div className="drawer-field">
-                      <label htmlFor="uyf-dest">Destination Port / Country</label>
+                      <label htmlFor="uyf-dest">
+                        Destination Port / Country
+                      </label>
                       <input
                         id="uyf-dest"
                         type="text"
@@ -668,7 +625,10 @@ export default function Hero({ onOpenProducts }) {
                         placeholder="e.g. Rotterdam, EU / USA"
                         value={formState.destination}
                         onChange={(e) =>
-                          setFormState({ ...formState, destination: e.target.value })
+                          setFormState({
+                            ...formState,
+                            destination: e.target.value,
+                          })
                         }
                       />
                     </div>
@@ -685,15 +645,24 @@ export default function Hero({ onOpenProducts }) {
                       placeholder="Share yarn count (e.g. Ne 40/1), composition, GSM, fabric width, certifications (GOTS / GRS / BCI / OCS), and target delivery schedule."
                       value={formState.requirements}
                       onChange={(e) =>
-                        setFormState({ ...formState, requirements: e.target.value })
+                        setFormState({
+                          ...formState,
+                          requirements: e.target.value,
+                        })
                       }
                     />
                   </div>
 
+                  {submitError && (
+                    <p className="drawer-error" role="alert">
+                      {submitError}
+                    </p>
+                  )}
+
                   <button
                     type="submit"
-                    className={`drawer-submit ${justSent ? 'is-sent' : ''}`}
-                    disabled={justSent}
+                    className={`drawer-submit ${justSent ? "is-sent" : ""}`}
+                    disabled={submitting || justSent}
                     aria-live="polite"
                   >
                     {justSent ? (
@@ -714,15 +683,17 @@ export default function Hero({ onOpenProducts }) {
                         </svg>
                         <span>Sent</span>
                       </span>
+                    ) : submitting ? (
+                      "Sending Enquiry…"
                     ) : (
-                      'Send B2B Enquiry →'
+                      "Send B2B Enquiry →"
                     )}
                   </button>
                 </form>
               )}
             </aside>
           </div>,
-          document.body
+          document.body,
         )}
     </section>
   );

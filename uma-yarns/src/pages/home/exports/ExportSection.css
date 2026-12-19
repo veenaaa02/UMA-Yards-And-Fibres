@@ -5,12 +5,7 @@
 .exports-section {
   position: relative;
   width: 100%;
-  background: radial-gradient(
-    ellipse at 25% 55%,
-    #fbf6ec 0%,
-    #f3eadc 55%,
-    #ebe0cf 100%
-  );
+  background: var(--bg-alabaster);
   color: var(--ink-espresso);
   padding: 6.5rem 3.25rem 7rem;
   border-top: 1px solid var(--border-warm);
@@ -255,7 +250,7 @@
     padding: 0.34rem 0.78rem;
     border-radius: 999px;
     border: 1px solid var(--border-warm);
-    background: rgba(250, 247, 241, 0.75);
+    background: rgba(243, 242, 236, 0.9);
   }
   .exports-market-btn.is-active {
     background: var(--accent-terracotta);

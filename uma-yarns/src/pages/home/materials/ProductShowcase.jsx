@@ -6,25 +6,25 @@ const DIVISIONS = [
     id: 'fiber',
     title: 'FIBER',
     stage: 'Stage 1',
-    image: '/cat-fiber.webp',
+    image: '/cat-olive-fiber.webp',
   },
   {
     id: 'yarns',
     title: 'YARNS',
     stage: 'Stage 2',
-    image: '/cat-yarns.webp',
+    image: '/cat-olive-yarns.webp',
   },
   {
     id: 'fabrics',
     title: 'FABRICS',
     stage: 'Stage 3',
-    image: '/cat-fabrics.webp',
+    image: '/cat-olive-fabrics.webp',
   },
   {
     id: 'garments',
     title: 'GARMENTS',
     stage: 'Stage 4',
-    image: '/cat-garments.webp',
+    image: '/cat-olive-garments.webp',
   },
 ];
 

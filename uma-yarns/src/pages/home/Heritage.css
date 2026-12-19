@@ -138,7 +138,7 @@
 }
 
 .heritage-pillar.is-active {
-  background: rgba(246, 241, 231, 0.72);
+  background: var(--primary-soft, #f4f6f9);
 }
 
 .heritage-pillar-btn {

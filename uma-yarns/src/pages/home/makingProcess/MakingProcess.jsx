@@ -150,9 +150,7 @@ export default function MakingProcess() {
 
                 <div className="making-copy-col">
                   <div className="making-stage-meta">
-                    <span className="making-stage-step">
-                      {stage.step} / {String(STAGES.length).padStart(2, '0')}
-                    </span>
+                    
                   </div>
 
                   <h3 className="making-stage-title">{stage.title}</h3>
