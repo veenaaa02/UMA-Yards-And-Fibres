@@ -2,10 +2,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PRODUCT_CATEGORIES } from '../src/pages/products/productsData.js';
-import { getRouteSeo } from '../src/utils/seo.js';
+import { SITE_URL, getRouteSeo } from '../src/utils/seo.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.resolve(__dirname, '../dist');
+const PUBLIC_DIR = path.resolve(__dirname, '../public');
 
 function escapeHtml(str = '') {
   return String(str)
@@ -87,7 +88,7 @@ function buildProductHtml(cat, prod) {
         <a href="/">Home</a> / <a href="/products/${escapeHtml(cat.id)}">${escapeHtml(cat.name)}</a> / <span>${escapeHtml(prod.name)}</span>
       </nav>
       <article>
-        <img src="${escapeHtml(prod.image)}" alt="${escapeHtml(prod.name)} — Uma Yarns &amp; Fibres Coimbatore" />
+        <img src="${escapeHtml(prod.image)}" alt="Bulk ${escapeHtml(prod.name)} — ${escapeHtml(cat.name)} Supplier Coimbatore, India" width="800" height="800" />
         <h1>${escapeHtml(prod.name)}</h1>
         <p>${escapeHtml(prod.subtitle || '')}</p>
         <p>${escapeHtml(prod.summary || '')}</p>
@@ -188,4 +189,61 @@ for (const cat of PRODUCT_CATEGORIES) {
   }
 }
 
-console.log(`Pre-rendered ${count} static SEO route(s) in dist/.`);
+function buildSitemapXml() {
+  const lastmod = new Date().toISOString().slice(0, 10);
+  const entries = [
+    {
+      loc: `${SITE_URL}/`,
+      changefreq: 'weekly',
+      priority: '1.0',
+      images: [
+        { loc: `${SITE_URL}/hero-olive-fiber.webp`, title: 'UMA Yarns & Fibres — Organic Cotton Fiber Division' },
+        { loc: `${SITE_URL}/hero-olive-yarns.webp`, title: 'UMA Yarns & Fibres — Ring-Spun Yarns Division' },
+        { loc: `${SITE_URL}/hero-olive-fabrics.webp`, title: 'UMA Yarns & Fibres — Greige & Woven Fabrics Division' },
+        { loc: `${SITE_URL}/hero-olive-garments.webp`, title: 'UMA Yarns & Fibres — OEM Garments Division' },
+      ],
+    },
+  ];
+
+  for (const cat of PRODUCT_CATEGORIES) {
+    entries.push({
+      loc: `${SITE_URL}/products/${cat.id}`,
+      changefreq: 'weekly',
+      priority: '0.9',
+      images: cat.heroImage
+        ? [{ loc: `${SITE_URL}${cat.heroImage}`, title: `${cat.name} — ${cat.divisionTitle}` }]
+        : [],
+    });
+
+    for (const prod of cat.products) {
+      entries.push({
+        loc: `${SITE_URL}/products/${cat.id}/${prod.id}`,
+        changefreq: 'monthly',
+        priority: '0.8',
+        images: prod.image
+          ? [{ loc: `${SITE_URL}${prod.image}`, title: `${prod.name} — UMA Yarns & Fibres Coimbatore` }]
+          : [],
+      });
+    }
+  }
+
+  const urlNodes = entries
+    .map((entry) => {
+      const imgXml = (entry.images || [])
+        .map(
+          (img) =>
+            `    <image:image>\n      <image:loc>${escapeHtml(img.loc)}</image:loc>\n      <image:title>${escapeHtml(img.title)}</image:title>\n    </image:image>`
+        )
+        .join('\n');
+      return `  <url>\n    <loc>${escapeHtml(entry.loc)}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>${imgXml ? `\n${imgXml}` : ''}\n  </url>`;
+    })
+    .join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urlNodes}\n</urlset>\n`;
+}
+
+const sitemapXml = buildSitemapXml();
+writeRouteFile('sitemap.xml', sitemapXml);
+fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
+
+console.log(`Pre-rendered ${count} static SEO route(s) and updated sitemap.xml in dist/.`);

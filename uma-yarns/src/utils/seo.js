@@ -93,8 +93,8 @@ export function getRouteSeo({ view = 'home', categoryId = 'fiber', productId = n
     }
 
     return {
-      title: `${product.name} — Bulk ${category.name} Supplier Coimbatore | UMA Yarns & Fibres`,
-      description: `${product.name}: ${product.summary} Supplied in bulk from Coimbatore, Tamil Nadu, India.`,
+      title: `${product.name} — Bulk ${category.name} Supplier India | UMA Yarns & Fibres Coimbatore`,
+      description: `${product.name}: ${product.summary} Supplied in bulk from Coimbatore across all states in India & worldwide.`,
       canonical: url,
       ogImage: imgUrl,
       jsonLd: [
@@ -142,8 +142,8 @@ export function getRouteSeo({ view = 'home', categoryId = 'fiber', productId = n
     : `${SITE_URL}/hero-og.jpg`;
 
   return {
-    title: `${category.name} Division — Bulk ${category.divisionTitle} | UMA Yarns & Fibres Coimbatore`,
-    description: `${category.description} Bulk mill-direct supply from Coimbatore, Tamil Nadu, India.`,
+    title: `${category.name} Division — Bulk ${category.divisionTitle} | UMA Yarns & Fibres`,
+    description: `${category.description} Bulk mill-direct supply from Coimbatore across all states in India and worldwide.`,
     canonical: divUrl,
     ogImage: divImg,
     jsonLd: [
@@ -161,6 +161,7 @@ export function getRouteSeo({ view = 'home', categoryId = 'fiber', productId = n
         name: `${category.name} — ${category.divisionTitle}`,
         description: category.description,
         url: divUrl,
+        publisher: { '@id': `${SITE_URL}/#organization` },
       },
     ],
   };

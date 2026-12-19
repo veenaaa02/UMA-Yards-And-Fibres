@@ -247,6 +247,14 @@
   color: var(--ink-taupe);
 }
 
+.hero-subcopy-geo {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 0.86em;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
 .hero-actions {
   margin-top: 2rem;
 }

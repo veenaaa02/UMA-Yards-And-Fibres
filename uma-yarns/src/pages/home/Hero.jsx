@@ -380,12 +380,18 @@ export default function Hero({ onOpenProducts }) {
             Crafted from nature.
             <br />
             <em>Made for tomorrow.</em>
+            <span className="sr-only">
+              {" "}
+              — Bulk Yarn, Recycled Fibre, Greige Fabric &amp; Garment Manufacturer in Coimbatore, India
+            </span>
           </h1>
 
           <p className="hero-subcopy">
-            Sustainable textiles, from
-            <br />
-            recycled cotton to refined garments.
+            Sustainable textiles, from recycled cotton to refined garments.
+            <span className="hero-subcopy-geo">
+              Mill-direct bulk yarn, fibre, greige fabric &amp; OEM garments —
+              supplying all states in India &amp; worldwide.
+            </span>
           </p>
 
           <div className="hero-actions">

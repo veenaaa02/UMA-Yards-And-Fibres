@@ -115,11 +115,6 @@ export default function ExportSection() {
                 </>
               ) : (
                 <>
-                  
-                  <span className="exports-route-detail">
-                    Click any market above to focus the trade route on the
-                    globe, or drag to spin freely.
-                  </span>
                 </>
               )}
             </div>

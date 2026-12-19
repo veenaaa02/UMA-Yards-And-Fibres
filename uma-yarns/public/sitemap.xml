@@ -1,148 +1,286 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.umayarnsandfibres.com/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.umayarnsandfibres.com/hero-olive-fiber.webp</image:loc>
+      <image:title>UMA Yarns &amp; Fibres — Organic Cotton Fiber Division</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.umayarnsandfibres.com/hero-olive-yarns.webp</image:loc>
+      <image:title>UMA Yarns &amp; Fibres — Ring-Spun Yarns Division</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.umayarnsandfibres.com/hero-olive-fabrics.webp</image:loc>
+      <image:title>UMA Yarns &amp; Fibres — Greige &amp; Woven Fabrics Division</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.umayarnsandfibres.com/hero-olive-garments.webp</image:loc>
+      <image:title>UMA Yarns &amp; Fibres — OEM Garments Division</image:title>
+    </image:image>
   </url>
-
-  <!-- Divisions -->
   <url>
     <loc>https://www.umayarnsandfibres.com/products/fiber</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.umayarnsandfibres.com/products/recycled-100-cotton.jpg</image:loc>
+      <image:title>Fiber — Raw, Regenerated &amp; Bast Fibres</image:title>
+    </image:image>
   </url>
-  <url>
-    <loc>https://www.umayarnsandfibres.com/products/yarns</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.umayarnsandfibres.com/products/fabrics</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.umayarnsandfibres.com/products/garments</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Fiber Products -->
   <url>
     <loc>https://www.umayarnsandfibres.com/products/fiber/recycled-100-cotton</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.umayarnsandfibres.com/products/recycled-100-cotton.jpg</image:loc>
+      <image:title>Recycled Cotton Fiber — UMA Yarns &amp; Fibres Coimbatore</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.umayarnsandfibres.com/products/fiber/recycled-100-viscose</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.umayarnsandfibres.com/products/recycled-100-viscose.jpg</image:loc>
+      <image:title>Recycled Viscose Fiber — UMA Yarns &amp; Fibres Coimbatore</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.umayarnsandfibres.com/products/fiber/hemp-fiber</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.umayarnsandfibres.com/products/hemp-fiber.jpg</image:loc>
+      <image:title>Hemp Fiber — UMA Yarns &amp; Fibres Coimbatore</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.umayarnsandfibres.com/products/fiber/polyester-break-comber</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.umayarnsandfibres.com/products/polyester-break-comber.jpg</image:loc>
+      <image:title>Polyester Break Comber — UMA Yarns &amp; Fibres Coimbatore</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.umayarnsandfibres.com/products/fiber/bamboo-fiber</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.umayarnsandfibres.com/products/bamboo-fiber.jpg</image:loc>
+      <image:title>Bamboo Fiber — UMA Yarns &amp; Fibres Coimbatore</image:title>
+    </image:image>
   </url>
-
-  <!-- Yarn Products -->
+  <url>
+    <loc>https://www.umayarnsandfibres.com/products/yarns</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.umayarnsandfibres.com/products/greige-cotton-yarn.jpg</image:loc>
+      <image:title>Yarns — Ring-Spun, Vortex &amp; Natural Blend Yarns</image:title>
+    </image:image>
+  </url>
   <url>
     <loc>https://www.umayarnsandfibres.com/products/yarns/cotton-yarn</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.umayarnsandfibres.com/products/greige-cotton-yarn.jpg</image:loc>
+      <image:title>100% Cotton Yarn — UMA Yarns &amp; Fibres Coimbatore</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.umayarnsandfibres.com/products/yarns/viscose-yarn</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.umayarnsandfibres.com/products/viscose-yarns.jpg</image:loc>
+      <image:title>100% Viscose Yarn — UMA Yarns &amp; Fibres Coimbatore</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.umayarnsandfibres.com/products/yarns/cotton-polyester-blend-yarn</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.umayarnsandfibres.com/products/polyester-yarn.jpg</image:loc>
+      <image:title>Cotton Polyester Blend Yarn — UMA Yarns &amp; Fibres Coimbatore</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.umayarnsandfibres.com/products/yarns/cotton-viscose-blend-yarn</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.umayarnsandfibres.com/products/viscose-yarns.jpg</image:loc>
+      <image:title>Cotton Viscose Blend Yarn — UMA Yarns &amp; Fibres Coimbatore</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.umayarnsandfibres.com/products/yarns/specialised-viscose-yarns</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.umayarnsandfibres.com/products/viscose-yarns.jpg</image:loc>
+      <image:title>Specialised Viscose Yarns — UMA Yarns &amp; Fibres Coimbatore</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.umayarnsandfibres.com/products/yarns/bamboo-yarns</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.umayarnsandfibres.com/products/bamboo-yarn.jpg</image:loc>
+      <image:title>100% Bamboo Yarns — UMA Yarns &amp; Fibres Coimbatore</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.umayarnsandfibres.com/products/yarns/linen-blended-yarns</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.umayarnsandfibres.com/products/linen-yarn.jpg</image:loc>
+      <image:title>Linen Blended Yarns — UMA Yarns &amp; Fibres Coimbatore</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.umayarnsandfibres.com/products/yarns/hemp-blended-yarns</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.umayarnsandfibres.com/products/hemp-yarn.jpg</image:loc>
+      <image:title>Hemp Blended Yarns — UMA Yarns &amp; Fibres Coimbatore</image:title>
+    </image:image>
   </url>
-
-  <!-- Fabric Products -->
+  <url>
+    <loc>https://www.umayarnsandfibres.com/products/fabrics</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.umayarnsandfibres.com/products/100-cotton-greige.jpg</image:loc>
+      <image:title>Fabrics — Woven, Greige &amp; Knitted Fabrics</image:title>
+    </image:image>
+  </url>
   <url>
     <loc>https://www.umayarnsandfibres.com/products/fabrics/100-cotton-greige</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.umayarnsandfibres.com/products/100-cotton-greige.jpg</image:loc>
+      <image:title>100% Cotton Greige — UMA Yarns &amp; Fibres Coimbatore</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.umayarnsandfibres.com/products/fabrics/100-polyester-greige</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.umayarnsandfibres.com/products/100-polyester-greige.jpg</image:loc>
+      <image:title>100% Polyester Greige — UMA Yarns &amp; Fibres Coimbatore</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.umayarnsandfibres.com/products/fabrics/knitted-fabrics</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.umayarnsandfibres.com/products/knitted-fabrics.jpg</image:loc>
+      <image:title>Knitted Fabrics — UMA Yarns &amp; Fibres Coimbatore</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.umayarnsandfibres.com/products/fabrics/linen-grey-fabrics</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.umayarnsandfibres.com/products/linen-grey-fabrics.jpg</image:loc>
+      <image:title>Linen Grey Fabrics — UMA Yarns &amp; Fibres Coimbatore</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.umayarnsandfibres.com/products/fabrics/lycra-greige-fabrics</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.umayarnsandfibres.com/products/lycra-greige-fabrics.jpg</image:loc>
+      <image:title>Lycra Greige Fabrics — UMA Yarns &amp; Fibres Coimbatore</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.umayarnsandfibres.com/products/fabrics/nylon-grey-fabric</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.umayarnsandfibres.com/products/nylon-grey-fabric.jpg</image:loc>
+      <image:title>Nylon Grey Fabric — UMA Yarns &amp; Fibres Coimbatore</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.umayarnsandfibres.com/products/fabrics/yarn-dyed-fabric</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.umayarnsandfibres.com/products/yarn-dyed-fabric.jpg</image:loc>
+      <image:title>Yarn Dyed Fabric — UMA Yarns &amp; Fibres Coimbatore</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.umayarnsandfibres.com/products/fabrics/100-bamboo-fabrics</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.umayarnsandfibres.com/products/100-bamboo-fabrics.jpg</image:loc>
+      <image:title>100% Bamboo Fabrics — UMA Yarns &amp; Fibres Coimbatore</image:title>
+    </image:image>
   </url>
-
-  <!-- Garment Products -->
+  <url>
+    <loc>https://www.umayarnsandfibres.com/products/garments</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.umayarnsandfibres.com/products/loungewear-essentials.jpg</image:loc>
+      <image:title>Garments — OEM &amp; Export Apparel Manufacturing</image:title>
+    </image:image>
+  </url>
   <url>
     <loc>https://www.umayarnsandfibres.com/products/garments/loungewear-essentials</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.umayarnsandfibres.com/products/loungewear-essentials.jpg</image:loc>
+      <image:title>Boxer Shorts, Pajamas, Kurtas &amp; Aprons — UMA Yarns &amp; Fibres Coimbatore</image:title>
+    </image:image>
   </url>
 </urlset>
