@@ -49,7 +49,7 @@ const INITIAL_ENQUIRY = {
 
 const SHEET_WEBHOOK_URL =
   import.meta.env.VITE_GOOGLE_SHEET_WEBHOOK_URL ||
-  "https://script.google.com/macros/s/AKfycbx2TkyO-GiEcBHwR-bNUUdUf_dRyKvL12z8gGYSPAKPGYOXdotv0u-ex0Ttq-wYvCVL/exec";
+  "https://script.google.com/macros/s/AKfycbz5DEZ3nDy8fp4AAHo4pHPlU5TLCoys0tphqkakYY6pswp2PBHrTn-yJ_hotZvH4JStjw/exec";
 
 const emptySubscribe = () => () => {};
 
